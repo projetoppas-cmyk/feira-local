@@ -1351,6 +1351,9 @@
         const usuarioSalvo = localStorage.getItem('feiraLocalUsuarioLogado');
         if (usuarioSalvo) {
           entrarComoUsuario(JSON.parse(usuarioSalvo));
+        } else {
+          // Site aberto: visitante entra direto, sem tela de login na porta
+          entrarComoUsuario({ nome: 'Visitante', usuario: 'visitante', profissao: '', cidade: 'Cachoeira do Sul', localAtendimento: 'Todos os Bairros', telefone: '' });
         }
       });
 
