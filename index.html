@@ -3,12 +3,12 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Feira Local - Rede Social Comunitária de Serviços e Recomendações</title>
+    <title>Quem Faz - Profissionais do seu bairro</title>
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#059669">
     <link rel="apple-touch-icon" href="icon-192.png">
     <meta name="description" content="Rede social comunitária focada em recomendação e divulgação de trabalhos locais e informais no seu bairro." />
-    <meta property="og:title" content="Feira Local - Rede Social Comunitária" />
+    <meta property="og:title" content="Quem Faz - Profissionais do seu bairro" />
     <meta property="og:description" content="Divulgue seus serviços ou recomende profissionais de confiança no seu bairro." />
     <meta property="og:type" content="website" />
 
@@ -86,7 +86,7 @@
               <polyline points="9 22 9 12 15 12 15 22"/>
             </svg>
           </div>
-          <span class="font-extrabold text-lg text-stone-900">Feira Local</span>
+          <span class="font-extrabold text-lg text-stone-900">Quem Faz</span>
         </div>
 
         <!-- FORMULÁRIO: ENTRAR -->
@@ -137,8 +137,7 @@
             </div>
             <div>
               <label class="block text-xs font-semibold text-stone-700 mb-1">Profissão</label>
-              <select id="cadastro-profissao" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm bg-white">
-              </select>
+              <input type="text" id="cadastro-profissao" list="lista-profissoes" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm" placeholder="Escreva sua profissão, ex: Eletricista"><datalist id="lista-profissoes"></datalist>
             </div>
             <div>
               <label class="block text-xs font-semibold text-stone-700 mb-1">Cidade</label>
@@ -186,7 +185,7 @@
               <polyline points="9 22 9 12 15 12 15 22"/>
             </svg>
           </div>
-          <span class="font-extrabold text-base text-stone-900">Feira Local</span>
+          <span class="font-extrabold text-base text-stone-900">Quem Faz</span>
         </div>
 
         <button onclick="resetToHome()" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-feira-700 font-bold text-sm hover:bg-feira-50 transition-colors text-left">
@@ -252,7 +251,7 @@
             </div>
             <div>
               <div class="flex items-center gap-1.5">
-                <span class="font-extrabold text-lg tracking-tight text-stone-900 leading-none">Feira Local</span>
+                <span class="font-extrabold text-lg tracking-tight text-stone-900 leading-none">Quem Faz</span>
                 <span class="bg-feira-100 text-feira-800 text-[10px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">Bairro</span>
               </div>
               
@@ -541,7 +540,7 @@
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Profissão</label>
-            <select id="editar-perfil-profissao" class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-feira-500 focus:outline-none"></select>
+            <input type="text" id="editar-perfil-profissao" list="lista-profissoes" class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm focus:ring-2 focus:ring-feira-500 focus:outline-none" placeholder="Escreva sua profissão">
           </div>
           <div>
             <label class="block text-xs font-semibold text-stone-700 mb-1">Cidade</label>
@@ -954,7 +953,7 @@
     <div id="modal-info" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
       <div class="bg-white w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4 animate-in fade-in duration-150">
         <div class="flex items-center justify-between">
-          <h4 class="font-bold text-stone-900 text-base">O que é a Feira Local?</h4>
+          <h4 class="font-bold text-stone-900 text-base">O que é o Quem Faz?</h4>
           <button onclick="closeInfoModal()" class="text-stone-400 hover:text-stone-600">
             <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M18 6 6 18M6 6l12 12"/>
@@ -964,7 +963,7 @@
 
         <div class="text-xs text-stone-600 space-y-2.5 leading-relaxed">
           <p>
-            A <strong>Feira Local</strong> não é um classificado impessoal de orçamentos. É uma <strong>rede social comunitária</strong> feita de vizinho para vizinho.
+            A <strong>Quem Faz</strong> não é um classificado impessoal de orçamentos. É uma <strong>rede social comunitária</strong> feita de vizinho para vizinho.
           </p>
           <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 space-y-1 text-emerald-900">
             <p class="font-bold"> Para Profissionais e Autônomos:</p>
@@ -1160,7 +1159,7 @@
       }
 
       function renderizarOpcoesProfissaoCadastro() {
-        const select = document.getElementById('cadastro-profissao');
+        const select = document.getElementById('lista-profissoes');
         if (!select) return;
         select.innerHTML = state.categorias.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join('');
       }
@@ -1335,6 +1334,9 @@
           return;
         }
 
+        const telDigitos = telefone.replace(/\D/g, '');
+        if (telefone && (telDigitos.length < 10 || telDigitos.length > 11)) { alert('Telefone incompleto: confira o DDD e o número (10 ou 11 dígitos).'); return; }
+        if (!profissao) { alert('Escreva sua profissão.'); return; }
         const novoUsuario = { nome, email, usuario, telefone, profissao, cidade, localAtendimento, senha };
         usuarios.push(novoUsuario);
         localStorage.setItem('feiraLocalUsuarios', JSON.stringify(usuarios));
@@ -1902,9 +1904,9 @@
         
         let message = '';
         if (isClient) {
-          message = `Olá ${contactName}! Vi a recomendação de ${post.authorName} no Feira Local sobre o seu serviço de ${post.category} e gostaria de solicitar um orçamento para o meu bairro.`;
+          message = `Olá ${contactName}! Vi a recomendação de ${post.authorName} no Quem Faz sobre o seu serviço de ${post.category} e gostaria de solicitar um orçamento para o meu bairro.`;
         } else {
-          message = `Olá ${contactName}! Vi a sua publicação no Feira Local sobre o serviço de ${post.category} e gostaria de pedir um orçamento para o meu bairro.`;
+          message = `Olá ${contactName}! Vi a sua publicação no Quem Faz sobre o serviço de ${post.category} e gostaria de pedir um orçamento para o meu bairro.`;
         }
 
         document.getElementById('wa-modal-name').textContent = contactName;
@@ -2254,8 +2256,8 @@
         if (!post) return;
 
         const shareData = {
-          title: `Feira Local: ${post.authorName}`,
-          text: `Confira este serviço no Feira Local: ${post.text.substring(0, 80)}...`,
+          title: `Quem Faz: ${post.authorName}`,
+          text: `Confira este serviço no Quem Faz: ${post.text.substring(0, 80)}...`,
           url: window.location.href
         };
 
@@ -2334,8 +2336,7 @@
         }
 
         const selectProfissao = document.getElementById('editar-perfil-profissao');
-        selectProfissao.innerHTML = state.categorias.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join('');
-        selectProfissao.value = usuarioAtual.profissao || state.categorias[0];
+        selectProfissao.value = usuarioAtual.profissao || '';
 
         const selectCidade = document.getElementById('editar-perfil-cidade');
         selectCidade.innerHTML = Object.keys(cidadesDisponiveis).map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');

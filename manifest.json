@@ -1,7 +1,7 @@
 {
-  "name": "Feira Local - Rede Social de Serviços",
-  "short_name": "Feira Local",
-  "description": "Rede social comunitária de recomendação e divulgação de trabalhos locais.",
+  "name": "Quem Faz - Profissionais do seu bairro",
+  "short_name": "Quem Faz",
+  "description": "Site de profissionais informais do bairro, com recomendações de vizinhos.",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ecfdf5",
