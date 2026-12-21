@@ -395,14 +395,14 @@
       <main id="feed-container" class="grid md:grid-cols-2 gap-4 p-4 flex-1 bg-stone-50">
         <!-- Renderizado dinamicamente via JavaScript puro -->
       </main>
-      <footer id="rodape-site" class="bg-stone-900 text-stone-300 text-center text-sm py-8 px-4"><p class="font-extrabold text-white text-base mb-1">Quem Faz</p><p>Profissionais informais do teu bairro, recomendados por vizinhos.</p><p class="mt-3 text-stone-500">Feito em Cachoeira do Sul • Versão beta</p></footer>
+      
 
       <!-- Estado Vazio (quando nenhum post coincide com o filtro) -->
       <div id="empty-feed-state" class="hidden p-8 text-center flex flex-col items-center justify-center my-6">
         <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center text-stone-400 mb-3 text-2xl">
           
         </div>
-        <h3 class="font-bold text-stone-700 text-base mb-1">Nenhuma publicação encontrada</h3>
+        <h3 class="font-bold text-stone-700 text-base mb-1">Nenhum profissional encontrado</h3>
         <p class="text-xs text-stone-500 max-w-xs mb-4">
           Tente mudar o bairro selecionado, a categoria ou crie a primeira recomendação da região!
         </p>
@@ -413,6 +413,7 @@
           Compartilhar Serviço ou Indicação
         </button>
       </div>
+      <footer id="rodape-site" class="bg-stone-900 text-stone-300 text-center text-sm py-8 px-4"><p class="font-extrabold text-white text-base mb-1">Quem Faz</p><p>Profissionais informais do teu bairro, recomendados por vizinhos.</p><p class="mt-3 text-stone-500">Feito em Cachoeira do Sul • Versão beta</p></footer>
 
       <!-- VITRINE DE PROFISSIONAIS (estilo cards/diretório) -->
       <div id="vitrine-container" class="hidden p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2193,7 +2194,7 @@
         if (state.currentFilter === 'pro_service') desc.push('Apenas Serviços Feitos');
         if (state.searchQuery) desc.push(`Busca: "${state.searchQuery}"`);
 
-        text.textContent = `${count} publicações encontradas (${desc.join(' • ')})`;
+        text.textContent = `${count} resultados encontrados (${desc.join(' • ')})`;
         bar.classList.remove('hidden');
       }
 
