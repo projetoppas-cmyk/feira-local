@@ -192,7 +192,7 @@
           <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
             <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
           </svg>
-          <span>Feed</span>
+          <span>Serviços</span>
         </button>
 
         <button onclick="setActiveTab('client_recommendation')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-stone-600 font-semibold text-sm hover:bg-stone-100 transition-colors text-left">
@@ -583,7 +583,7 @@
         <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
           <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
         </svg>
-        <span class="text-[10px] font-semibold">Feed</span>
+        <span class="text-[10px] font-semibold">Serviços</span>
       </button>
 
       <button onclick="mostrarVitrineProfissionais()" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-feira-700 px-2">
@@ -800,7 +800,7 @@
                 type="submit" 
                 class="px-5 py-2 rounded-xl bg-feira-600 hover:bg-feira-700 text-white font-bold shadow-md shadow-feira-600/20 active:scale-95 transition-transform"
               >
-                Publicar no Feed
+                Publicar serviço
               </button>
             </div>
           </form>
@@ -1335,7 +1335,7 @@
         }
 
         const telDigitos = telefone.replace(/\D/g, '');
-        if (telefone && (telDigitos.length < 10 || telDigitos.length > 11)) { alert('Telefone incompleto: confira o DDD e o número (10 ou 11 dígitos).'); return; }
+        if (telefone && telDigitos.length !== 11) { alert('Telefone incompleto: confira o DDD e o número do WhatsApp (11 dígitos, com o 9 na frente).'); return; }
         if (!profissao) { alert('Escreva sua profissão.'); return; }
         const novoUsuario = { nome, email, usuario, telefone, profissao, cidade, localAtendimento, senha };
         usuarios.push(novoUsuario);
@@ -2209,7 +2209,7 @@
                 Falar no WhatsApp
               </button>
               <button onclick="verProfissionalNoFeed('${escapeHTML(p.nome)}')" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold py-2 rounded-xl">
-                Ver no Feed
+                Ver serviços
               </button>
             </div>
           </div>
