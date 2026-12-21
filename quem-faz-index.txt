@@ -1,0 +1,2461 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full bg-stone-100">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Quem Faz - Profissionais do seu bairro</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#059669">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="description" content="Rede social comunitária focada em recomendação e divulgação de trabalhos locais e informais no seu bairro." />
+    <meta property="og:title" content="Quem Faz - Profissionais do seu bairro" />
+    <meta property="og:description" content="Divulgue seus serviços ou recomende profissionais de confiança no seu bairro." />
+    <meta property="og:type" content="website" />
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            },
+            colors: {
+              feira: {
+                50: '#ecfdf5',
+                100: '#d1fae5',
+                200: '#a7f3d0',
+                500: '#10b981',
+                600: '#059669',
+                700: '#047857',
+                800: '#065f46',
+                900: '#064e3b',
+              },
+              sol: {
+                50: '#fffbeb',
+                100: '#fef3c7',
+                400: '#fbbf24',
+                500: '#f59e0b',
+                600: '#d97706',
+              },
+              zap: {
+                500: '#25D366',
+                600: '#128C7E',
+                700: '#075E54',
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Estilos utilitários adicionais para rolagem e comportamento de toque */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .heart-pop {
+        animation: heartBounce 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+      @keyframes heartBounce {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.35); }
+        100% { transform: scale(1); }
+      }
+    </style>
+  </head>
+  <body class="h-full font-sans antialiased text-stone-800 bg-stone-100 selection:bg-feira-200">
+
+    <!-- TELA DE LOGIN / CADASTRO -->
+    <div id="tela-login" class="min-h-screen flex items-center justify-center px-4">
+      <div class="w-full max-w-sm bg-white rounded-2xl border border-stone-200 shadow-sm p-6 max-h-[90vh] overflow-y-auto">
+
+        <div class="flex flex-col items-center mb-6">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-feira-600 to-emerald-400 flex items-center justify-center text-white shadow-md shadow-feira-600/20 mb-3">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <span class="font-extrabold text-lg text-stone-900">Quem Faz</span>
+        </div>
+
+        <!-- FORMULÁRIO: ENTRAR -->
+        <div id="form-login">
+          <p id="login-erro" class="hidden text-xs text-red-600 font-semibold text-center mb-3">Usuário ou senha incorretos.</p>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Usuário</label>
+              <input type="text" id="login-usuario" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm" placeholder="Seu usuário">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Senha</label>
+              <input type="password" id="login-senha" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm" placeholder="Sua senha">
+            </div>
+          </div>
+
+          <button onclick="fazerLogin()" class="w-full mt-4 py-2.5 bg-feira-600 hover:bg-feira-700 text-white rounded-xl text-sm font-bold shadow-md shadow-feira-600/20 active:scale-95 transition-transform">
+            Entrar
+          </button>
+
+          <p class="text-center text-xs text-stone-500 mt-4">
+            Ainda não tem conta?
+            <button onclick="mostrarCadastro()" class="text-feira-700 font-bold hover:underline">Cadastre-se</button>
+          </p>
+        </div>
+
+        <!-- FORMULÁRIO: CADASTRAR -->
+        <div id="form-cadastro" class="hidden">
+          <p id="cadastro-erro" class="hidden text-xs text-red-600 font-semibold text-center mb-3"></p>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Nome completo</label>
+              <input type="text" id="cadastro-nome" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm" placeholder="Seu nome completo">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">E-mail</label>
+              <input type="email" id="cadastro-email" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm" placeholder="seuemail@exemplo.com">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Nome de usuário / Marca</label>
+              <input type="text" id="cadastro-usuario" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm" placeholder="Ex: joao_silva ou Doces da Ana">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Telefone de contato (opcional)</label>
+              <input type="text" id="cadastro-telefone" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm" placeholder="(00) 00000-0000">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Profissão</label>
+              <input type="text" id="cadastro-profissao" list="lista-profissoes" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm" placeholder="Escreva sua profissão, ex: Eletricista"><datalist id="lista-profissoes"></datalist>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Cidade</label>
+              <select id="cadastro-cidade" onchange="atualizarOpcoesLocalAtendimento()" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm bg-white">
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Local de atendimento</label>
+              <select id="cadastro-local" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm bg-white">
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-stone-700 mb-1">Senha</label>
+              <input type="password" id="cadastro-senha" class="w-full px-3 py-2.5 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none text-sm" placeholder="Crie uma senha">
+            </div>
+          </div>
+
+          <button onclick="cadastrarUsuario()" class="w-full mt-4 py-2.5 bg-feira-600 hover:bg-feira-700 text-white rounded-xl text-sm font-bold shadow-md shadow-feira-600/20 active:scale-95 transition-transform">
+            Criar conta
+          </button>
+
+          <p class="text-center text-xs text-stone-500 mt-4">
+            Já tem conta?
+            <button onclick="mostrarLogin()" class="text-feira-700 font-bold hover:underline">Entrar</button>
+          </p>
+        </div>
+
+
+      </div>
+    </div>
+
+    <!-- Container Principal Responsivo Centralizado (Estilo App Mobile no Desktop) -->
+    <div id="beta-banner" class="hidden bg-amber-400 text-amber-900 text-xs font-bold text-center py-1.5 sticky top-0 z-50">
+      🧪 VERSÃO BETA — Estamos testando! Encontrou algo estranho? Use o botão de Feedback.
+    </div>
+
+    <div id="app-container" class="hidden min-h-screen flex justify-start gap-6 pl-3 pr-3 md:pl-12 md:pr-4 pt-4 pb-24 md:py-6 max-w-6xl">
+
+      <!-- MENU LATERAL -->
+      <aside class="hidden md:flex flex-col w-56 shrink-0 sticky top-6 self-start gap-1 bg-white rounded-2xl border border-stone-200 p-4 h-fit">
+        <div class="flex items-center gap-2.5 px-2 pb-4 mb-2 border-b border-stone-100 cursor-pointer" onclick="resetToHome()">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-feira-600 to-emerald-400 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <span class="font-extrabold text-base text-stone-900">Quem Faz</span>
+        </div>
+
+        <button onclick="resetToHome()" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-feira-700 font-bold text-sm hover:bg-feira-50 transition-colors text-left">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+            <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          </svg>
+          <span>Feed</span>
+        </button>
+
+        <button onclick="setActiveTab('client_recommendation')" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-stone-600 font-semibold text-sm hover:bg-stone-100 transition-colors text-left">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          <span>Indicações</span>
+        </button>
+
+        <button onclick="mostrarVitrineProfissionais()" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-stone-600 font-semibold text-sm hover:bg-stone-100 transition-colors text-left">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+            <circle cx="12" cy="10" r="3"/>
+          </svg>
+          <span>Profissionais</span>
+        </button>
+
+        <button onclick="openCreatePostModal()" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-stone-600 font-semibold text-sm hover:bg-stone-100 transition-colors text-left">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+          <span>Publicar</span>
+        </button>
+
+        <button onclick="mostrarPerfil()" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-stone-600 font-semibold text-sm hover:bg-stone-100 transition-colors text-left">
+          <div class="w-5 h-5 rounded-full overflow-hidden border border-stone-300 shrink-0">
+            <img id="sidebar-avatar-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="Avatar" class="w-full h-full object-cover" />
+          </div>
+          <span>Perfil</span>
+        </button>
+
+        <button onclick="sair()" class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-stone-600 font-semibold text-sm hover:bg-stone-100 transition-colors text-left mt-2 pt-2 border-t border-stone-100">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+          </svg>
+          <span>Sair</span>
+        </button>
+      </aside>
+
+      <!-- COLUNA PRINCIPAL: FEED -->
+      <div class="flex flex-col w-full max-w-xl bg-white rounded-2xl border border-stone-200 relative">
+      
+      <!-- 1. TOPO / CABEÇALHO -->
+      <header id="app-header" class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200 px-4 py-3">
+        <div class="flex items-center justify-between gap-3">
+          <!-- Logo & Nome da Rede -->
+          <div class="flex items-center gap-2.5 cursor-pointer" onclick="resetToHome()">
+            <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-feira-600 to-emerald-400 flex items-center justify-center text-white shadow-md shadow-feira-600/20">
+              <!-- Ícone Feira/Comunidade -->
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-lg tracking-tight text-stone-900 leading-none">Quem Faz</span>
+                <span class="bg-feira-100 text-feira-800 text-[10px] font-bold px-1.5 py-0.5 rounded-full uppercase tracking-wider">Bairro</span>
+              </div>
+              
+              <!-- Seletor Rápido de Bairro -->
+              <button 
+                id="btn-select-neighborhood"
+                onclick="openNeighborhoodModal()"
+                class="flex items-center gap-1 text-xs text-stone-500 hover:text-feira-700 font-medium transition-colors mt-0.5"
+                title="Trocar bairro"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-feira-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+                <span id="current-neighborhood-label" class="font-semibold text-stone-700">Todos os Bairros</span>
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="m6 9 6 6 6-6"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Ações do Topo: Buscar e Criar Publicação -->
+          <div class="flex items-center gap-2">
+            <button 
+              id="btn-toggle-search"
+              onclick="toggleSearchBar()" 
+              class="w-9 h-9 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-600 flex items-center justify-center transition-colors"
+              aria-label="Pesquisar"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="m21 21-4.3-4.3"/>
+              </svg>
+            </button>
+
+            <button 
+              id="btn-header-create-post"
+              onclick="mostrarVitrineProfissionais()" 
+              class="flex items-center gap-1.5 bg-feira-600 hover:bg-feira-700 active:scale-95 text-white text-xs md:text-sm font-semibold px-3 py-2 rounded-xl shadow-sm shadow-feira-600/30 transition-all"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Profissionais</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de Busca Expansível -->
+        <div id="search-bar-container" class="hidden mt-2 pt-2 border-t border-stone-100">
+          <div class="relative">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input 
+              id="search-input" 
+              type="text" 
+              placeholder="Buscar eletricista, pedreiro, bolo, vizinho..." 
+              oninput="handleSearch(this.value)"
+              class="w-full pl-9 pr-8 py-2 bg-stone-100 border border-stone-200 rounded-xl text-xs sm:text-sm text-stone-800 placeholder-stone-400 focus:outline-none focus:ring-2 focus:ring-feira-500 focus:bg-white transition-all"
+            />
+            <button 
+              id="search-clear-btn" 
+              onclick="clearSearch()" 
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-600"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 6 6 18M6 6l12 12"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- BANNER ACOLHEDOR COMUNITÁRIO -->
+      <section class="bg-gradient-to-r from-emerald-50 via-teal-50 to-amber-50 px-4 py-3 border-b border-stone-200 flex items-center justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-feira-600/10 text-feira-700 flex items-center justify-center shrink-0 mt-0.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+          </div>
+          <div>
+            <p class="text-xs font-bold text-stone-800">Encontre e Recomende Perto de Casa</p>
+            <p class="text-[11px] text-stone-600 leading-snug">
+              Trabalhos realizados por vizinhos e recomendações sinceras de quem mora perto.
+            </p>
+          </div>
+        </div>
+        <button 
+          onclick="openInfoModal()" 
+          class="shrink-0 text-stone-400 hover:text-stone-600 text-xs p-1"
+          title="Como funciona"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 16v-4M12 8h.01"/>
+          </svg>
+        </button>
+      </section>
+
+      <!-- 2. BARRA DE CRIAÇÃO DE POST (MURAL RÁPIDO) -->
+      <section id="quick-post-bar" class="p-3.5 bg-white border-b border-stone-200">
+        <div class="flex items-center gap-3">
+          <!-- Avatar Usuário Ativo -->
+          <div class="relative">
+            <img 
+              src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80" 
+              alt="Seu Perfil" 
+              class="w-10 h-10 rounded-full object-cover ring-2 ring-feira-500/20"
+            />
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-feira-500 rounded-full border-2 border-white"></span>
+          </div>
+
+          <!-- Gatilho do Input Fake estilo Instagram/Facebook -->
+          <div 
+            onclick="openCreatePostModal()" 
+            class="flex-1 bg-stone-100 hover:bg-stone-200/80 cursor-pointer rounded-2xl px-4 py-2.5 transition-colors flex items-center justify-between"
+          >
+            <span class="text-xs sm:text-sm text-stone-500 font-medium">Fez um bom serviço ou contratou alguém no bairro?</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-stone-400 shrink-0 ml-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m18 15-6-6-6 6"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Botões de Ação Rápida: Profissional vs Cliente -->
+        <div class="grid grid-cols-2 gap-2 mt-3 pt-2.5 border-t border-stone-100 text-xs font-semibold">
+          <button 
+            id="btn-quick-pro"
+            onclick="openCreatePostModal('pro_service')" 
+            class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-emerald-50 hover:bg-emerald-100/80 text-emerald-800 transition-colors"
+          >
+            <span>Sou Profissional</span>
+          </button>
+
+          <button 
+            id="btn-quick-client"
+            onclick="openCreatePostModal('client_recommendation')" 
+            class="flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-amber-50 hover:bg-amber-100/80 text-amber-800 transition-colors"
+          >
+            <span>Quero Recomendar</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. FILTROS RÁPIDOS DO FEED -->
+      <section id="feed-filters" class="bg-stone-50/80 border-b border-stone-200 px-3 py-2.5 sticky top-[61px] z-20 backdrop-blur-md">
+        <!-- Abas Principais: Tudo / Recomendações / Serviços -->
+        <div class="flex items-center gap-1.5 p-1 bg-stone-200/70 rounded-xl mb-2">
+          <button 
+            id="tab-all"
+            onclick="setActiveTab('all')" 
+            class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all text-center bg-white text-stone-900 shadow-sm"
+          >
+            Tudo
+          </button>
+          <button 
+            id="tab-recommendations"
+            onclick="setActiveTab('client_recommendation')" 
+            class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all text-center text-stone-600 hover:text-stone-900"
+          >
+             Recomendações
+          </button>
+          <button 
+            id="tab-services"
+            onclick="setActiveTab('pro_service')" 
+            class="flex-1 py-1.5 text-xs font-bold rounded-lg transition-all text-center text-stone-600 hover:text-stone-900"
+          >
+             Serviços Feitos
+          </button>
+        </div>
+
+        <!-- Categorias Rápidas em Rolagem Horizontal (geradas via JS) -->
+        <div id="category-scroll-container" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5 text-xs cursor-grab active:cursor-grabbing">
+        </div>
+      </section>
+
+      <!-- FEED STATUS / FILTRO ATIVO BANNER (se houver pesquisa ou filtro) -->
+      <div id="filter-status-bar" class="hidden px-4 py-2 bg-feira-50 border-b border-feira-100 text-xs flex items-center justify-between text-feira-900 font-medium">
+        <span id="filter-status-text">Filtrando resultados...</span>
+        <button onclick="resetAllFilters()" class="text-feira-700 hover:text-feira-900 underline font-bold">
+          Limpar filtros
+        </button>
+      </div>
+
+      <!-- 4. FEED DE PUBLICAÇÕES (O CORAÇÃO DA REDE SOCIAL) -->
+      <main id="feed-container" class="divide-y divide-stone-200 flex-1">
+        <!-- Renderizado dinamicamente via JavaScript puro -->
+      </main>
+
+      <!-- Estado Vazio (quando nenhum post coincide com o filtro) -->
+      <div id="empty-feed-state" class="hidden p-8 text-center flex flex-col items-center justify-center my-6">
+        <div class="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center text-stone-400 mb-3 text-2xl">
+          
+        </div>
+        <h3 class="font-bold text-stone-700 text-base mb-1">Nenhuma publicação encontrada</h3>
+        <p class="text-xs text-stone-500 max-w-xs mb-4">
+          Tente mudar o bairro selecionado, a categoria ou crie a primeira recomendação da região!
+        </p>
+        <button 
+          onclick="openCreatePostModal()" 
+          class="bg-feira-600 hover:bg-feira-700 text-white text-xs font-semibold px-4 py-2 rounded-xl"
+        >
+          Compartilhar Serviço ou Indicação
+        </button>
+      </div>
+
+      <!-- VITRINE DE PROFISSIONAIS (estilo cards/diretório) -->
+      <div id="vitrine-container" class="hidden p-3.5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <!-- Gerado via JS -->
+      </div>
+
+      <!-- TELA DE PERFIL (estilo Instagram: bio + grade de posts) -->
+      <div id="perfil-view-container" class="hidden">
+
+        <!-- MODO VISUALIZAÇÃO -->
+        <div id="perfil-visualizacao" class="p-5">
+          <div class="flex items-center gap-5">
+            <img id="perfil-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80" alt="Você" class="w-20 h-20 rounded-full object-cover ring-4 ring-feira-100 shrink-0" />
+            <div class="min-w-0 flex-1">
+              <h4 id="perfil-nome" class="font-bold text-stone-900 text-lg truncate">Seu Nome</h4>
+              <p id="perfil-subtitulo" class="text-xs text-feira-700 font-semibold">Profissão • Bairro</p>
+              <div class="flex gap-4 mt-2 text-xs">
+                <span><b id="perfil-stat-posts">0</b> <span class="text-stone-500">posts</span></span>
+                <span><b id="perfil-stat-curtidas">0</b> <span class="text-stone-500">curtidas</span></span>
+                <span><b id="perfil-stat-recomendacoes">0</b> <span class="text-stone-500">recomendações</span></span>
+              </div>
+            </div>
+          </div>
+
+          <p id="perfil-bio" class="text-sm text-stone-700 mt-4 leading-relaxed"></p>
+
+          <button onclick="editarPerfilInfo()" class="w-full mt-4 py-2 bg-feira-600 hover:bg-feira-700 text-white rounded-xl text-xs font-bold">
+            Editar Perfil
+          </button>
+
+          <div class="mt-5 pt-4 border-t border-stone-200">
+            <span class="text-xs font-bold text-stone-500 uppercase tracking-wider">Publicações</span>
+            <div id="perfil-grade-posts" class="grid grid-cols-3 gap-1.5 mt-2">
+              <!-- Gerado via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- MODO EDIÇÃO -->
+        <div id="perfil-edicao" class="hidden p-5 space-y-3">
+          <h4 class="font-bold text-stone-900 text-base mb-2">Editar Perfil</h4>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Nome</label>
+            <input type="text" id="editar-perfil-nome" class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm focus:ring-2 focus:ring-feira-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Foto de Perfil</label>
+            <div class="flex justify-center mb-2">
+              <div class="relative w-24 h-24">
+                <div class="w-24 h-24 rounded-full bg-stone-700 flex items-center justify-center overflow-hidden">
+                  <img id="editar-perfil-avatar-preview" src="" alt="Sua foto" class="w-full h-full object-cover hidden" />
+                  <svg id="editar-perfil-avatar-silhueta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="w-14 h-14 text-stone-400" fill="currentColor">
+                    <path d="M12 12c2.7 0 4.9-2.2 4.9-4.9S14.7 2.2 12 2.2 7.1 4.4 7.1 7.1 9.3 12 12 12zm0 2.5c-3.6 0-10.7 1.8-10.7 5.4V22h21.4v-2.1c0-3.6-7.1-5.4-10.7-5.4z"/>
+                  </svg>
+                </div>
+                <button type="button" onclick="document.getElementById('editar-perfil-avatar-input').click()" class="absolute bottom-0 right-0 w-7 h-7 bg-feira-600 hover:bg-feira-700 rounded-full flex items-center justify-center text-white border-2 border-white">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <path d="M12 5v14M5 12h14"/>
+                  </svg>
+                </button>
+                <input type="file" id="editar-perfil-avatar-input" accept="image/*" class="hidden" onchange="processarFotoSelecionada(event)">
+              </div>
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Bio</label>
+            <textarea id="editar-perfil-bio" rows="2" class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm focus:ring-2 focus:ring-feira-500 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Telefone de contato</label>
+            <input type="text" id="editar-perfil-telefone" class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm focus:ring-2 focus:ring-feira-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Profissão</label>
+            <input type="text" id="editar-perfil-profissao" list="lista-profissoes" class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm focus:ring-2 focus:ring-feira-500 focus:outline-none" placeholder="Escreva sua profissão">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Cidade</label>
+            <select id="editar-perfil-cidade" onchange="atualizarOpcoesLocalAtendimentoEdicao()" class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-feira-500 focus:outline-none"></select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1">Local de atendimento</label>
+            <select id="editar-perfil-local" class="w-full px-3 py-2 border border-stone-300 rounded-xl text-sm bg-white focus:ring-2 focus:ring-feira-500 focus:outline-none"></select>
+          </div>
+
+          <div class="flex gap-2 pt-2">
+            <button onclick="salvarEdicaoPerfil()" class="flex-1 py-2 bg-feira-600 hover:bg-feira-700 text-white rounded-xl text-xs font-bold">
+              Salvar
+            </button>
+            <button onclick="cancelarEdicaoPerfil()" class="flex-1 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-xl text-xs font-semibold">
+              Cancelar
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      </div>
+
+      <!-- COLUNA DIREITA: WIDGETS -->
+      <aside class="hidden lg:flex flex-col w-64 shrink-0 sticky top-6 self-start gap-4">
+        <div class="bg-white rounded-2xl border border-stone-200 p-4">
+          <h3 class="text-sm font-bold text-stone-800 mb-3">Mais Recomendados do Mês</h3>
+          <div id="lista-mais-recomendados" class="space-y-3 text-xs">
+            <!-- Gerado via JS -->
+          </div>
+        </div>
+      </aside>
+
+    </div>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR (SÓ NO CELULAR - some em telas médias/grandes) -->
+    <nav id="mobile-bottom-nav" class="hidden md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-stone-200 items-center justify-around py-2 z-40">
+      <button onclick="resetToHome()" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-feira-700 px-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+        </svg>
+        <span class="text-[10px] font-semibold">Feed</span>
+      </button>
+
+      <button onclick="mostrarVitrineProfissionais()" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-feira-700 px-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+          <circle cx="12" cy="10" r="3"/>
+        </svg>
+        <span class="text-[10px] font-semibold">Profissionais</span>
+      </button>
+
+      <button onclick="openCreatePostModal()" class="flex flex-col items-center gap-0.5 -mt-4">
+        <span class="w-11 h-11 rounded-full bg-feira-600 text-white flex items-center justify-center shadow-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </span>
+      </button>
+
+      <button onclick="toggleSearchBar()" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-feira-700 px-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span class="text-[10px] font-semibold">Buscar</span>
+      </button>
+
+      <button onclick="mostrarPerfil()" class="flex flex-col items-center gap-0.5 text-stone-600 hover:text-feira-700 px-2">
+        <div class="w-5 h-5 rounded-full overflow-hidden border border-stone-300">
+          <img id="mobile-nav-avatar-img" src="" alt="Perfil" class="w-full h-full object-cover" />
+        </div>
+        <span class="text-[10px] font-semibold">Perfil</span>
+      </button>
+    </nav>
+
+    <!-- ==================== MODAIS INTERATIVOS EM JS PURO ==================== -->
+
+    <!-- MODAL 1: CRIAR PUBLICAÇÃO -->
+    <div id="modal-create-post" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[92vh] flex flex-col shadow-2xl animate-in fade-in slide-in-from-bottom duration-200">
+        
+        <!-- Topo do Modal -->
+        <div class="p-4 border-b border-stone-200 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h3 class="font-bold text-stone-900 text-base">Nova Publicação Comunitária</h3>
+          </div>
+          <button onclick="closeCreatePostModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Formulário com Scroll -->
+        <div class="p-4 overflow-y-auto space-y-4 text-xs sm:text-sm">
+          
+          <!-- Escolha do Papel / Tipo da Publicação -->
+          <div>
+            <label class="block font-bold text-stone-700 mb-1.5">Qual o objetivo do seu post?</label>
+            <div class="grid grid-cols-2 gap-2">
+              <button 
+                type="button"
+                id="post-role-pro" 
+                onclick="setPostRole('pro_service')"
+                class="p-3 rounded-xl border-2 flex flex-col items-center gap-1.5 text-center transition-all border-feira-600 bg-feira-50 text-feira-900"
+              >
+                <span class="font-bold text-xs">Sou o Profissional</span>
+                <span class="text-[10px] text-stone-500 font-normal leading-tight">Divulgar trabalho concluído (portfólio)</span>
+              </button>
+
+              <button 
+                type="button"
+                id="post-role-client" 
+                onclick="setPostRole('client_recommendation')"
+                class="p-3 rounded-xl border-2 flex flex-col items-center gap-1.5 text-center transition-all border-stone-200 hover:border-amber-400 bg-white text-stone-800"
+              >
+                <span class="font-bold text-xs">Sou o Cliente</span>
+                <span class="text-[10px] text-stone-500 font-normal leading-tight">Recomendar serviço contratado no bairro</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Campos do Formulário -->
+          <form id="form-new-post" onsubmit="handleFormSubmit(event)" class="space-y-3.5">
+            
+            <!-- Nome do Autor -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label id="label-author-name" class="block font-semibold text-stone-700 mb-1">Seu Nome / Marca</label>
+                <input 
+                  type="text" 
+                  id="input-author-name" 
+                  required 
+                  placeholder="Ex: Carlos Oliveira"
+                  class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none"
+                />
+              </div>
+
+              <!-- Campo específico para quando for Cliente: Marcar Profissional -->
+              <div id="field-pro-tag-container" class="hidden">
+                <label class="block font-semibold text-amber-900 mb-1">Profissional Recomendado (@)</label>
+                <input 
+                  type="text" 
+                  id="input-pro-tagged" 
+                  placeholder="Ex: @Marcos_Eletricista ou Nome"
+                  class="w-full px-3 py-2 border border-amber-300 bg-amber-50/50 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none"
+                />
+              </div>
+
+              <!-- Categoria -->
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Categoria do Serviço</label>
+                <select 
+                  id="select-category" 
+                  required
+                  class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none bg-white"
+                >
+                </select>
+              </div>
+            </div>
+
+            <!-- Bairro & WhatsApp de Contato -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-semibold text-stone-700 mb-1">Bairro do Serviço</label>
+                <select 
+                  id="select-neighborhood-post" 
+                  required
+                  class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none bg-white"
+                >
+                  <option value="Bairro Centro">Bairro Centro</option>
+                  <option value="Bairro das Flores">Bairro das Flores</option>
+                  <option value="Jardim América">Jardim América</option>
+                  <option value="Vila Nova">Vila Nova</option>
+                  <option value="Santa Tereza">Santa Tereza</option>
+                </select>
+              </div>
+
+              <div>
+                <label id="label-whatsapp-field" class="block font-semibold text-stone-700 mb-1">WhatsApp para Contato</label>
+                <input 
+                  type="tel" 
+                  id="input-whatsapp" 
+                  placeholder="Ex: 11987654321" 
+                  class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <!-- Texto da Publicação -->
+            <div>
+              <label id="label-post-text" class="block font-semibold text-stone-700 mb-1">
+                Relato ou Detalhes do Serviço
+              </label>
+              <textarea 
+                id="input-post-text" 
+                rows="3" 
+                required 
+                placeholder="Conte o que foi feito, o prazo, a experiência ou deixe seu elogio para o profissional..."
+                class="w-full px-3 py-2 border border-stone-300 rounded-xl focus:ring-2 focus:ring-feira-500 focus:outline-none resize-none"
+              ></textarea>
+            </div>
+
+            <!-- Anexo de Foto com Upload Real e Exemplos Rápidos -->
+            <div>
+              <label class="block font-semibold text-stone-700 mb-1">Foto do Serviço / Comprovação</label>
+              
+              <!-- Seletor de Arquivo do Computador/Celular -->
+              <div class="flex items-center gap-2 mb-2">
+                <label class="flex-1 cursor-pointer flex items-center justify-center gap-2 py-2 px-3 border border-dashed border-stone-300 hover:border-feira-500 rounded-xl bg-stone-50 hover:bg-stone-100 transition-colors">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-feira-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/>
+                    <circle cx="9" cy="9" r="2"/>
+                    <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                  <span class="text-xs text-stone-600 font-medium">Escolher foto da galeria</span>
+                  <input type="file" id="input-image-file" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+                </label>
+              </div>
+
+              <!-- Atalhos de Fotos de Exemplo para Teste Fácil -->
+              <div class="text-[11px] text-stone-500 mb-1">Ou use uma foto de exemplo rápida:</div>
+              <div class="grid grid-cols-4 gap-1.5" id="sample-photos-grid">
+                <button type="button" onclick="selectSampleImage('https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80', this)" class="sample-img-btn ring-2 ring-feira-600 rounded-lg overflow-hidden h-14 border border-stone-200">
+                  <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover" alt="Elétrica" />
+                </button>
+                <button type="button" onclick="selectSampleImage('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80', this)" class="sample-img-btn rounded-lg overflow-hidden h-14 border border-stone-200">
+                  <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover" alt="Limpeza" />
+                </button>
+                <button type="button" onclick="selectSampleImage('https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80', this)" class="sample-img-btn rounded-lg overflow-hidden h-14 border border-stone-200">
+                  <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover" alt="Bolo" />
+                </button>
+                <button type="button" onclick="selectSampleImage('https://images.unsplash.com/photo-1595844730298-b960ff98fee0?auto=format&fit=crop&w=800&q=80', this)" class="sample-img-btn rounded-lg overflow-hidden h-14 border border-stone-200">
+                  <img src="https://images.unsplash.com/photo-1595844730298-b960ff98fee0?auto=format&fit=crop&w=200&q=80" class="w-full h-full object-cover" alt="Reforma" />
+                </button>
+              </div>
+
+              <!-- Pré-visualização da imagem selecionada -->
+              <div id="image-preview-container" class="mt-2 relative rounded-xl overflow-hidden max-h-36 border border-stone-200">
+                <img id="image-preview" src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80" class="w-full h-36 object-cover" alt="Preview" />
+                <span class="absolute bottom-1 right-2 bg-black/60 text-white text-[10px] px-2 py-0.5 rounded">Imagem pronta</span>
+              </div>
+            </div>
+
+            <!-- Botões de Ação do Modal -->
+            <div class="pt-2 flex items-center justify-end gap-2">
+              <button 
+                type="button" 
+                onclick="closeCreatePostModal()" 
+                class="px-4 py-2 rounded-xl text-stone-600 hover:bg-stone-100 font-semibold"
+              >
+                Cancelar
+              </button>
+              <button 
+                type="submit" 
+                class="px-5 py-2 rounded-xl bg-feira-600 hover:bg-feira-700 text-white font-bold shadow-md shadow-feira-600/20 active:scale-95 transition-transform"
+              >
+                Publicar no Feed
+              </button>
+            </div>
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 2: COMENTÁRIOS DO POST -->
+    <div id="modal-comments" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white w-full max-w-lg rounded-t-3xl sm:rounded-2xl max-h-[85vh] flex flex-col shadow-2xl animate-in fade-in slide-in-from-bottom duration-200">
+        
+        <!-- Topo do Modal de Comentários -->
+        <div class="p-4 border-b border-stone-200 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-feira-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+            </svg>
+            <h3 class="font-bold text-stone-900 text-base">Comentários dos Vizinhos</h3>
+          </div>
+          <button onclick="closeCommentsModal()" class="w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-500 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Lista de Comentários com Scroll -->
+        <div id="comments-list-container" class="p-4 overflow-y-auto space-y-3 flex-1">
+          <!-- Injetado dinamicamente -->
+        </div>
+
+        <!-- Input para Enviar Novo Comentário -->
+        <form onsubmit="handleNewCommentSubmit(event)" class="p-3 border-t border-stone-200 bg-stone-50 flex items-center gap-2">
+          <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=80&q=80" alt="Você" class="w-8 h-8 rounded-full object-cover shrink-0" />
+          <input 
+            type="text" 
+            id="input-new-comment" 
+            required 
+            placeholder="Deixe uma mensagem para o vizinho..." 
+            class="flex-1 px-3 py-2 bg-white border border-stone-300 rounded-xl text-xs sm:text-sm focus:ring-2 focus:ring-feira-500 focus:outline-none"
+          />
+          <button 
+            type="submit" 
+            class="bg-feira-600 hover:bg-feira-700 text-white p-2 rounded-xl shrink-0 transition-transform active:scale-95"
+            title="Enviar comentário"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="m22 2-7 20-4-9-9-4Z"/>
+              <path d="M22 2 11 13"/>
+            </svg>
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+    <!-- MODAL 3: CONTATO WHATSAPP DIRETO -->
+    <div id="modal-whatsapp" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl space-y-4 animate-in fade-in zoom-in-95 duration-150">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-full bg-zap-500 text-white flex items-center justify-center shadow-md shadow-zap-500/30">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.19 8.19 0 0 1-5.82 2.42c-1.42 0-2.82-.37-4.06-1.07l-.29-.17-3.12.82.83-3.04-.19-.3a8.18 8.18 0 0 1-1.25-4.48c0-4.54 3.7-8.24 8.24-8.24m4.54 11.66c-.25-.13-1.48-.73-1.71-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.14-.25-.02-.38.11-.51.11-.11.25-.29.38-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.6.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.53.61.2 1.16.17 1.6.1.49-.07 1.48-.61 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.21-.18-.46-.3z"/>
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-bold text-stone-900 text-sm">Chamar no WhatsApp</h4>
+              <p class="text-[11px] text-stone-500">Contato direto e sem intermediários</p>
+            </div>
+          </div>
+          <button onclick="closeWhatsAppModal()" class="text-stone-400 hover:text-stone-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="bg-stone-50 p-3 rounded-xl border border-stone-200 text-xs space-y-1.5">
+          <div class="flex items-center justify-between text-stone-500">
+            <span>Profissional:</span>
+            <span id="wa-modal-name" class="font-bold text-stone-800"></span>
+          </div>
+          <div class="flex items-center justify-between text-stone-500">
+            <span>Telefone:</span>
+            <span id="wa-modal-phone" class="font-mono font-medium text-stone-800"></span>
+          </div>
+          <div class="pt-2 border-t border-stone-200">
+            <span class="text-[10px] text-stone-400 block mb-1 uppercase font-bold tracking-wider">Mensagem pré-formatada:</span>
+            <p id="wa-modal-message" class="text-stone-700 italic bg-white p-2 rounded-lg border border-stone-200 text-[11px]"></p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button 
+            onclick="copyWhatsAppMessage()" 
+            class="flex-1 py-2.5 px-3 rounded-xl border border-stone-300 text-stone-700 text-xs font-semibold hover:bg-stone-100 transition-colors flex items-center justify-center gap-1.5"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+            </svg>
+            <span>Copiar</span>
+          </button>
+          <a 
+            id="wa-modal-link" 
+            href="#" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="flex-1 py-2.5 px-3 rounded-xl bg-zap-500 hover:bg-zap-600 text-white text-xs font-bold transition-all shadow-md shadow-zap-500/30 flex items-center justify-center gap-1.5"
+          >
+            <span>Abrir WhatsApp</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+              <polyline points="15 3 21 3 21 9"/>
+              <line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 4: SELEÇÃO DE BAIRRO -->
+    <div id="modal-neighborhood" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl space-y-3 animate-in fade-in zoom-in-95 duration-150">
+        <div class="flex items-center justify-between pb-2 border-b border-stone-200">
+          <h4 class="font-bold text-stone-900 text-sm flex items-center gap-1.5">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-feira-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Escolha o seu Bairro</span>
+          </h4>
+          <button onclick="closeNeighborhoodModal()" class="text-stone-400 hover:text-stone-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <p class="text-xs text-stone-500">Veja publicações e vizinhos mais próximos de onde você mora:</p>
+        
+        <div class="space-y-1.5 text-xs font-medium" id="neighborhood-options-list">
+          <!-- Gerado via JS com contador de posts -->
+        </div>
+      </div>
+    </div>
+
+    <!-- MODAL 5: SOBRE A REDE FEIRA LOCAL -->
+    <div id="modal-info" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+      <div class="bg-white w-full max-w-md rounded-2xl p-5 shadow-2xl space-y-4 animate-in fade-in duration-150">
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-stone-900 text-base">O que é o Quem Faz?</h4>
+          <button onclick="closeInfoModal()" class="text-stone-400 hover:text-stone-600">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="text-xs text-stone-600 space-y-2.5 leading-relaxed">
+          <p>
+            A <strong>Quem Faz</strong> não é um classificado impessoal de orçamentos. É uma <strong>rede social comunitária</strong> feita de vizinho para vizinho.
+          </p>
+          <div class="p-3 bg-emerald-50 rounded-xl border border-emerald-200 space-y-1 text-emerald-900">
+            <p class="font-bold"> Para Profissionais e Autônomos:</p>
+            <p class="text-[11px]">Poste fotos reais dos serviços que você concluiu hoje. Seu portfólio fica visível para quem mora a poucas quadras de você.</p>
+          </div>
+          <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 space-y-1 text-amber-900">
+            <p class="font-bold"> Para Moradores e Clientes:</p>
+            <p class="text-[11px]">Contratou um eletricista honesto? Uma diarista caprichosa? Poste elogiando e marcando o profissional. A melhor propaganda é a recomendação de quem já experimentou.</p>
+          </div>
+        </div>
+
+        <button onclick="closeInfoModal()" class="w-full py-2.5 bg-feira-600 hover:bg-feira-700 text-white rounded-xl text-xs font-bold">
+          Entendi, vamos explorar!
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL 6: MEU PERFIL (SIMULAÇÃO) -->
+    <!-- TOAST DE NOTIFICAÇÃO FLUTUANTE -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-xs font-semibold px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 transform transition-all duration-300 -translate-y-12 opacity-0 pointer-events-none">
+      <span id="toast-icon"></span>
+      <span id="toast-message">Ação realizada</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT PURO (VANILLA JS) ==================== -->
+    <script>
+      /**
+       * FEIRA LOCAL - REDE SOCIAL COMUNITÁRIA
+       * Lógica modular em JavaScript puro (Vanilla JS)
+       */
+
+      // 1. ESTADO GLOBAL DA APLICAÇÃO
+      const state = {
+        currentFilter: 'all',          // 'all' | 'client_recommendation' | 'pro_service'
+        currentCategory: 'all',        // 'all' | 'Eletricista' | 'Reformas & Obras' | etc.
+        selectedNeighborhood: 'Todos os Bairros',
+        searchQuery: '',
+        activePostRole: 'pro_service', // para o modal de criação: 'pro_service' | 'client_recommendation'
+        selectedSampleImg: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80',
+        activeCommentPostId: null,
+        posts: [
+          {
+            id: 'post-1',
+            type: 'pro_service', // Feita pelo Profissional
+            authorName: 'Marcos Vinicius',
+            authorHandle: '@Marcos_Eletricista',
+            authorAvatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&q=80',
+            badge: 'Profissional',
+            neighborhood: 'Bairro das Flores',
+            timeAgo: 'há 2 horas',
+            category: 'Eletricista',
+            text: 'Mais uma instalação de tomadas 220V e iluminação de LED embutida concluída hoje no Bairro das Flores! Quadro de força 100% revisado e etiquetado com total segurança para a família da Dona Lúcia. Atendendo emergências e reformas no bairro.',
+            mediaUrl: 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?auto=format&fit=crop&w=800&q=80',
+            likes: 34,
+            isLiked: false,
+            commentsCount: 5,
+            phone: '5511987654321',
+            comments: [
+              { id: 'c1', name: 'Dona Lúcia', avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80', text: 'Ficou maravilhoso, Marcos! Minha sala agora está clara e segura. Deus abençoe!', time: 'há 1 hora' },
+              { id: 'c2', name: 'Renato Silva', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80', text: 'Marcos, você faz orçamento para trocar disjuntores no Jardim América?', time: 'há 45 min' },
+              { id: 'c3', name: 'Marcos Vinicius', avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=80', text: 'Faço sim Renato! Só clicar no botão do WhatsApp que combinamos hoje.', time: 'há 30 min' },
+            ]
+          },
+          {
+            id: 'post-2',
+            type: 'client_recommendation', // Feita pelo Cliente (Validação Comunitária)
+            authorName: 'Patrícia Meirelles',
+            authorHandle: '@Paty_Vizinha',
+            authorAvatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&q=80',
+            badge: 'Cliente Satisfeito',
+            taggedPro: '@Marcos_Eletricista',
+            neighborhood: 'Bairro das Flores',
+            timeAgo: 'há 4 horas',
+            category: 'Eletricista',
+            rating: 5,
+            text: 'Pessoal, recomendo demais o Marcos! Veio aqui em casa num domingo resolver um curto-circuito que deixou metade da casa sem luz. Preço super justo, pontual e muito educado! Quem precisar de eletricista no bairro pode chamar de olhos fechados.',
+            mediaUrl: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
+            likes: 62,
+            isLiked: true,
+            commentsCount: 8,
+            phone: '5511987654321',
+            comments: [
+              { id: 'c4', name: 'Clara Nogueira', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=80', text: 'Já salvei o contato! Estava procurando alguém de confiança.', time: 'há 3 horas' },
+              { id: 'c5', name: 'Jorge Mendonça', avatar: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=100&q=80', text: 'Marcos é nota 10, consertou o chuveiro da minha mãe mês passado.', time: 'há 2 horas' }
+            ]
+          },
+          {
+            id: 'post-3',
+            type: 'pro_service', // Feita pelo Profissional (Doces e Confeitaria)
+            authorName: 'Juliana Bolos Artesanais',
+            authorHandle: '@Ju_ConfeitariaLocal',
+            authorAvatar: 'https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=150&q=80',
+            badge: 'Profissional',
+            neighborhood: 'Jardim América',
+            timeAgo: 'há 6 horas',
+            category: 'Confeitaria & Festas',
+            text: 'Entrega especial de hoje para a festa de 5 anos do Miguel aqui na Rua das Acácias!  Bolo vulcão de chocolate belga com morangos frescos colhidos no dia. Apoiem quem produz perto de você!',
+            mediaUrl: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80',
+            likes: 89,
+            isLiked: false,
+            commentsCount: 12,
+            phone: '5511991234567',
+            comments: [
+              { id: 'c6', name: 'Vanessa Lima', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80', text: 'Estava uma delícia, Ju! As crianças devoraram tudo.', time: 'há 4 horas' },
+              { id: 'c7', name: 'Fernando Dias', avatar: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=100&q=80', text: 'Quanto sai o quilo? Quero encomendar pro sábado que vem.', time: 'há 1 hora' }
+            ]
+          },
+          {
+            id: 'post-4',
+            type: 'client_recommendation', // Feita pelo Cliente (Pintura & Obras)
+            authorName: 'Carlos Eduardo',
+            authorHandle: '@Carlos_BairroCentro',
+            authorAvatar: 'https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=150&q=80',
+            badge: 'Cliente Satisfeito',
+            taggedPro: '@Roberto_Pinturas',
+            neighborhood: 'Bairro Centro',
+            timeAgo: 'há 1 dia',
+            category: 'Reformas & Obras',
+            rating: 5,
+            text: 'Quero parabenizar e indicar publicamente o trabalho do @Roberto_Pinturas! Pintou a fachada da nossa casa em 3 dias com capricho impecável, forrou todo o piso sem deixar nenhum respingo e cumpriu o prazo à risca. Valorizem os trabalhadores do nosso bairro!',
+            mediaUrl: 'https://images.unsplash.com/photo-1595844730298-b960ff98fee0?auto=format&fit=crop&w=800&q=80',
+            likes: 45,
+            isLiked: false,
+            commentsCount: 4,
+            phone: '5511977778888',
+            comments: [
+              { id: 'c8', name: 'Mariana Rocha', avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80', text: 'Nossa, que acabamento perfeito! Passa o contato dele por favor.', time: 'há 20 horas' }
+            ]
+          },
+          {
+            id: 'post-5',
+            type: 'client_recommendation', // Feita pelo Cliente (Limpeza)
+            authorName: 'Dona Helena Castro',
+            authorHandle: '@Helena_Flores',
+            authorAvatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=150&q=80',
+            badge: 'Cliente Satisfeito',
+            taggedPro: '@Diarista_AnaPaula',
+            neighborhood: 'Vila Nova',
+            timeAgo: 'há 2 dias',
+            category: 'Limpeza & Faxina',
+            rating: 5,
+            text: 'A Ana Paula fez uma faxina pesada pós-mudança aqui no nosso sobrado. Mulher honesta, caprichosa nos mínimos detalhes, as janelas e o chão ficaram um espelho! Já fixei ela para quinzenal.',
+            mediaUrl: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=800&q=80',
+            likes: 51,
+            isLiked: false,
+            commentsCount: 6,
+            phone: '5511966554433',
+            comments: [
+              { id: 'c9', name: 'Bárbara Martins', avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80', text: 'Ana Paula é de confiança mesmo, trabalhou com minha irmã!', time: 'há 1 dia' }
+            ]
+          }
+        ]
+      };
+
+      // 1.1 CARREGAR DADOS SALVOS (localStorage) - se existirem, substituem os posts de exemplo
+      const postsSalvos = localStorage.getItem('feiraLocalPosts');
+      if (postsSalvos) {
+        state.posts = JSON.parse(postsSalvos);
+      }
+
+      function salvarPosts() {
+        localStorage.setItem('feiraLocalPosts', JSON.stringify(state.posts));
+      }
+
+      // 1.12 CATEGORIAS DINÂMICAS (começam com uma lista padrão, mas crescem com as profissões cadastradas)
+      state.categorias = ['Eletricista', 'Reformas & Obras', 'Limpeza & Faxina', 'Confeitaria & Festas', 'Jardinagem', 'Aulas & Reforço', 'Mecânica & Auto', 'Beleza & Estética'];
+
+      // Remove acentos e deixa em minúsculo, pra comparar só a "raiz" da palavra
+      function normalizarTexto(texto) {
+        return texto
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+      }
+
+      function categoriaJaCobreProfissao(categoriaExistente, novaProfissao) {
+        const raizCategoria = normalizarTexto(categoriaExistente).slice(0, 5);
+        const raizProfissao = normalizarTexto(novaProfissao).slice(0, 5);
+        return normalizarTexto(categoriaExistente).includes(raizProfissao) ||
+               normalizarTexto(novaProfissao).includes(raizCategoria);
+      }
+
+      const categoriasSalvas = localStorage.getItem('feiraLocalCategorias');
+      if (categoriasSalvas) {
+        JSON.parse(categoriasSalvas).forEach(cat => {
+          const jaCoberta = state.categorias.some(existente => categoriaJaCobreProfissao(existente, cat));
+          if (!jaCoberta) {
+            state.categorias.push(cat);
+          }
+        });
+        // Já aproveita e regrava a lista limpa, sem as duplicatas antigas
+        localStorage.setItem('feiraLocalCategorias', JSON.stringify(state.categorias.slice(8)));
+      }
+
+      function renderizarOpcoesProfissaoCadastro() {
+        const select = document.getElementById('lista-profissoes');
+        if (!select) return;
+        select.innerHTML = state.categorias.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join('');
+      }
+
+      // Cidades fictícias, cada uma com sua própria lista de bairros
+      // Foto de perfil padrão: círculo cinza escuro com silhueta (usada quando a pessoa ainda não escolheu uma foto)
+      const AVATAR_PLACEHOLDER = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+        '<circle cx="50" cy="50" r="50" fill="#44403c"/>' +
+        '<circle cx="50" cy="40" r="17" fill="#a8a29e"/>' +
+        '<path d="M50 60c-20 0-32 12-32 28v8h64v-8c0-16-12-28-32-28z" fill="#a8a29e"/>' +
+        '</svg>'
+      );
+
+      let novaFotoBase64Edicao = null;
+
+      function processarFotoSelecionada(event) {
+        const arquivo = event.target.files[0];
+        if (!arquivo) return;
+
+        const leitor = new FileReader();
+        leitor.onload = function(e) {
+          novaFotoBase64Edicao = e.target.result;
+          const preview = document.getElementById('editar-perfil-avatar-preview');
+          const silhueta = document.getElementById('editar-perfil-avatar-silhueta');
+          preview.src = novaFotoBase64Edicao;
+          preview.classList.remove('hidden');
+          silhueta.classList.add('hidden');
+        };
+        leitor.readAsDataURL(arquivo);
+      }
+
+      const cidadesDisponiveis = {
+        'Cachoeira do Sul': ['Augusta', 'Barcelos', 'Bom Retiro', 'Carvalho', 'Centro', 'Frota', 'Gonçalves', 'Marina', 'Marques Ribeiro', 'Medianeira', 'Noêmia', 'Nossa Senhora de Fátima', 'Nova Primavera', 'Oliveira', 'Ponche Verde', 'Preussler', 'Promorar', 'Quinta da Boa Vista', 'Rio Branco', 'Santa Helena', 'Santo Antônio', 'São José', 'Soares', 'Vila Carvalho']
+      };
+
+      function renderizarOpcoesCidadeCadastro() {
+        const select = document.getElementById('cadastro-cidade');
+        if (!select) return;
+        select.innerHTML = Object.keys(cidadesDisponiveis)
+          .map(cidade => `<option value="${escapeHTML(cidade)}">${escapeHTML(cidade)}</option>`)
+          .join('');
+        atualizarOpcoesLocalAtendimento();
+      }
+
+      function atualizarOpcoesLocalAtendimento() {
+        const cidadeEscolhida = document.getElementById('cadastro-cidade').value;
+        const bairros = cidadesDisponiveis[cidadeEscolhida] || [];
+        const selectLocal = document.getElementById('cadastro-local');
+        if (!selectLocal) return;
+
+        let html = `
+          <optgroup label="Área de Atendimento">
+            <option value="${escapeHTML(cidadeEscolhida)} (cidade inteira)">${escapeHTML(cidadeEscolhida)} (cidade inteira)</option>
+            <option value="${escapeHTML(cidadeEscolhida)} e Região">${escapeHTML(cidadeEscolhida)} e Região</option>
+          </optgroup>
+          <optgroup label="Bairros de ${escapeHTML(cidadeEscolhida)}">
+        `;
+        bairros.forEach(bairro => {
+          html += `<option value="${escapeHTML(bairro)}">${escapeHTML(bairro)}</option>`;
+        });
+        html += `</optgroup>`;
+
+        selectLocal.innerHTML = html;
+      }
+
+      function adicionarCategoriaSeNova(nomeProfissao) {
+        if (!nomeProfissao) return;
+        const jaExiste = state.categorias.some(cat => categoriaJaCobreProfissao(cat, nomeProfissao));
+        if (!jaExiste) {
+          state.categorias.push(nomeProfissao);
+          localStorage.setItem('feiraLocalCategorias', JSON.stringify(state.categorias.slice(8)));
+        }
+      }
+
+      function renderizarChipsCategorias() {
+        const container = document.getElementById('category-scroll-container');
+        if (!container) return;
+
+        const chipAtiva = 'category-chip shrink-0 px-3 py-1 rounded-full font-semibold border transition-all bg-feira-600 text-white border-feira-600 shadow-sm';
+        const chipInativa = 'category-chip shrink-0 px-3 py-1 rounded-full font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-100 transition-all';
+
+        let html = `<button data-cat="all" onclick="setActiveCategory('all')" class="${state.currentCategory === 'all' ? chipAtiva : chipInativa}">Todas</button>`;
+
+        state.categorias.forEach(cat => {
+          const classe = state.currentCategory === cat ? chipAtiva : chipInativa;
+          html += `<button data-cat="${escapeHTML(cat)}" onclick="setActiveCategory('${escapeHTML(cat)}')" class="${classe}">${escapeHTML(cat)}</button>`;
+        });
+
+        container.innerHTML = html;
+      }
+
+      function renderizarOpcoesCategoriaSelect() {
+        const select = document.getElementById('select-category');
+        if (!select) return;
+        select.innerHTML = state.categorias.map(cat => `<option value="${escapeHTML(cat)}">${escapeHTML(cat)}</option>`).join('');
+      }
+
+      // 1.15 COLUNA DIREITA: RANKING DE MAIS RECOMENDADOS
+      function renderizarMaisRecomendados() {
+        const contagem = {};
+
+        state.posts.forEach(post => {
+          if (post.type === 'client_recommendation' && post.taggedPro) {
+            contagem[post.taggedPro] = (contagem[post.taggedPro] || 0) + 1;
+          }
+        });
+
+        const ranking = Object.keys(contagem)
+          .map(nome => ({ nome, total: contagem[nome] }))
+          .sort((a, b) => b.total - a.total)
+          .slice(0, 5);
+
+        const container = document.getElementById('lista-mais-recomendados');
+        if (!container) return;
+
+        if (ranking.length === 0) {
+          container.innerHTML = '<p class="text-stone-400">Ainda não há recomendações suficientes.</p>';
+          return;
+        }
+
+        container.innerHTML = ranking.map(item => `
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-full bg-feira-100 text-feira-800 flex items-center justify-center font-bold text-xs shrink-0">
+              ${escapeHTML(item.nome.replace('@', '').substring(0, 2).toUpperCase())}
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-stone-800 truncate">${escapeHTML(item.nome)}</p>
+              <p class="text-[11px] text-stone-500">${item.total} recomendaç${item.total > 1 ? 'ões' : 'ão'}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // 1.2 LOGIN / CADASTRO
+      let usuarioAtual = null;
+
+      function mostrarCadastro() {
+        document.getElementById('form-login').classList.add('hidden');
+        document.getElementById('form-cadastro').classList.remove('hidden');
+      }
+
+      function mostrarLogin() {
+        document.getElementById('form-cadastro').classList.add('hidden');
+        document.getElementById('form-login').classList.remove('hidden');
+      }
+
+      function cadastrarUsuario() {
+        const nome = document.getElementById('cadastro-nome').value.trim();
+        const email = document.getElementById('cadastro-email').value.trim();
+        const usuario = document.getElementById('cadastro-usuario').value.trim();
+        const telefone = document.getElementById('cadastro-telefone').value.trim();
+        const profissao = document.getElementById('cadastro-profissao').value.trim();
+        const cidade = document.getElementById('cadastro-cidade').value.trim();
+        const localAtendimento = document.getElementById('cadastro-local').value.trim();
+        const senha = document.getElementById('cadastro-senha').value.trim();
+        const erro = document.getElementById('cadastro-erro');
+
+        if (!nome || !email || !usuario || !senha) {
+          erro.textContent = 'Preencha nome, e-mail, usuário e senha (os obrigatórios).';
+          erro.classList.remove('hidden');
+          return;
+        }
+
+        let usuarios = localStorage.getItem('feiraLocalUsuarios');
+        usuarios = usuarios ? JSON.parse(usuarios) : [];
+
+        const jaExiste = usuarios.find(u => u.usuario === usuario);
+        if (jaExiste) {
+          erro.textContent = 'Esse nome de usuário já existe. Escolha outro.';
+          erro.classList.remove('hidden');
+          return;
+        }
+
+        const telDigitos = telefone.replace(/\D/g, '');
+        if (telefone && (telDigitos.length < 10 || telDigitos.length > 11)) { alert('Telefone incompleto: confira o DDD e o número (10 ou 11 dígitos).'); return; }
+        if (!profissao) { alert('Escreva sua profissão.'); return; }
+        const novoUsuario = { nome, email, usuario, telefone, profissao, cidade, localAtendimento, senha };
+        usuarios.push(novoUsuario);
+        localStorage.setItem('feiraLocalUsuarios', JSON.stringify(usuarios));
+
+        adicionarCategoriaSeNova(profissao);
+
+        entrarComoUsuario(novoUsuario);
+      }
+
+      function fazerLogin() {
+        const usuario = document.getElementById('login-usuario').value.trim();
+        const senha = document.getElementById('login-senha').value.trim();
+        const erro = document.getElementById('login-erro');
+
+        let usuarios = localStorage.getItem('feiraLocalUsuarios');
+        usuarios = usuarios ? JSON.parse(usuarios) : [];
+
+        const encontrado = usuarios.find(u => u.usuario === usuario && u.senha === senha);
+
+        if (!encontrado) {
+          erro.classList.remove('hidden');
+          return;
+        }
+
+        erro.classList.add('hidden');
+        entrarComoUsuario(encontrado);
+      }
+
+      function entrarComoUsuario(usuario) {
+        usuarioAtual = usuario;
+        localStorage.setItem('feiraLocalUsuarioLogado', JSON.stringify(usuario));
+        document.getElementById('tela-login').classList.add('hidden');
+        document.getElementById('app-container').classList.remove('hidden');
+        document.getElementById('beta-banner').classList.remove('hidden');
+        document.getElementById('sidebar-avatar-img').src = usuario.avatar || AVATAR_PLACEHOLDER;
+
+        const navMobile = document.getElementById('mobile-bottom-nav');
+        navMobile.classList.remove('hidden');
+        navMobile.classList.add('flex');
+        document.getElementById('mobile-nav-avatar-img').src = usuario.avatar || AVATAR_PLACEHOLDER;
+
+        renderizarChipsCategorias();
+        renderizarOpcoesCategoriaSelect();
+        renderFeed();
+        renderNeighborhoodModalList();
+        ativarArrasteCategorias();
+      }
+
+      function sair() {
+        localStorage.removeItem('feiraLocalUsuarioLogado');
+        usuarioAtual = null;
+        document.getElementById('login-usuario').value = '';
+        document.getElementById('login-senha').value = '';
+        document.getElementById('app-container').classList.add('hidden');
+        document.getElementById('tela-login').classList.remove('hidden');
+
+        const navMobile = document.getElementById('mobile-bottom-nav');
+        navMobile.classList.add('hidden');
+        navMobile.classList.remove('flex');
+
+        mostrarLogin();
+      }
+
+      // 2. INICIALIZAÇÃO DA APLICAÇÃO
+      document.addEventListener('DOMContentLoaded', () => {
+        renderizarOpcoesProfissaoCadastro();
+        renderizarOpcoesCidadeCadastro();
+
+        const usuarioSalvo = localStorage.getItem('feiraLocalUsuarioLogado');
+        if (usuarioSalvo) {
+          entrarComoUsuario(JSON.parse(usuarioSalvo));
+        }
+      });
+
+      // 2.1 PERMITIR ARRASTAR COM O MOUSE NA BARRA DE CATEGORIAS
+      function ativarArrasteCategorias() {
+        const container = document.getElementById('category-scroll-container');
+        if (!container) return;
+
+        let arrastando = false;
+        let posicaoInicial = 0;
+        let scrollInicial = 0;
+
+        container.addEventListener('mousedown', (e) => {
+          arrastando = true;
+          posicaoInicial = e.pageX;
+          scrollInicial = container.scrollLeft;
+        });
+
+        window.addEventListener('mouseup', () => {
+          arrastando = false;
+        });
+
+        container.addEventListener('mousemove', (e) => {
+          if (!arrastando) return;
+          e.preventDefault();
+          const distancia = e.pageX - posicaoInicial;
+          container.scrollLeft = scrollInicial - distancia;
+        });
+      }
+
+      // 3. RENDERIZAÇÃO DO FEED DE PUBLICAÇÕES
+      function renderFeed() {
+        const container = document.getElementById('feed-container');
+        const emptyState = document.getElementById('empty-feed-state');
+        renderizarMaisRecomendados();
+
+        // Filtragem dos posts
+        const filteredPosts = state.posts.filter(post => {
+          // Filtro por Aba (Tipo)
+          if (state.currentFilter !== 'all' && post.type !== state.currentFilter) {
+            return false;
+          }
+
+          // Filtro por Categoria
+          if (state.currentCategory !== 'all' && post.category !== state.currentCategory) {
+            return false;
+          }
+
+          // Filtro por Bairro
+          if (state.selectedNeighborhood !== 'Todos os Bairros' && post.neighborhood !== state.selectedNeighborhood) {
+            return false;
+          }
+
+          // Filtro por Busca de Texto
+          if (state.searchQuery.trim() !== '') {
+            const query = state.searchQuery.toLowerCase();
+            const textMatch = post.text.toLowerCase().includes(query);
+            const authorMatch = post.authorName.toLowerCase().includes(query);
+            const tagMatch = post.taggedPro ? post.taggedPro.toLowerCase().includes(query) : false;
+            const categoryMatch = post.category.toLowerCase().includes(query);
+            const neighborhoodMatch = post.neighborhood.toLowerCase().includes(query);
+
+            if (!textMatch && !authorMatch && !tagMatch && !categoryMatch && !neighborhoodMatch) {
+              return false;
+            }
+          }
+
+          return true;
+        });
+
+        // Atualizar barra de status de filtro
+        updateFilterStatusBar(filteredPosts.length);
+
+        if (filteredPosts.length === 0) {
+          container.innerHTML = '';
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        // Renderiza cada card de publicação
+        container.innerHTML = filteredPosts.map(post => createPostHTML(post)).join('');
+      }
+
+      // Função geradora de HTML do Card de Post
+      function createPostHTML(post) {
+        const isClientRec = post.type === 'client_recommendation';
+
+        // Selo distintivo: Verde para profissional, Dourado para recomendação de cliente
+        const badgeHTML = isClientRec 
+          ? `<span class="inline-flex items-center gap-1 bg-amber-100 text-amber-900 text-[11px] font-bold px-2 py-0.5 rounded-full border border-amber-200">
+               <span class="text-amber-500"></span> Cliente Satisfeito
+             </span>`
+          : `<span class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 text-[11px] font-bold px-2 py-0.5 rounded-full border border-emerald-200">
+               <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
+                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+               </svg>
+               Profissional Verificado
+             </span>`;
+
+        // Marcação do profissional se for recomendação de cliente
+        const taggedProHTML = (isClientRec && post.taggedPro) 
+          ? `<div class="mt-1 flex items-center gap-1 text-xs">
+               <span class="text-stone-500">Recomendando o profissional:</span>
+               <span class="font-bold text-feira-700 bg-feira-50 px-2 py-0.5 rounded-md border border-feira-200">${escapeHTML(post.taggedPro)}</span>
+             </div>`
+          : '';
+
+        // Avaliação em estrelas
+        const ratingHTML = (isClientRec && post.rating) 
+          ? `<div class="flex items-center gap-1 text-amber-500 text-xs mt-1">
+               <span></span>
+               <span class="text-[11px] text-stone-500 font-bold ml-0.5">(5.0 de 5)</span>
+             </div>`
+          : '';
+
+        // Cor do coração de curtir
+        const heartColor = post.isLiked ? 'text-red-500 fill-red-500 heart-pop' : 'text-stone-600 hover:text-red-500';
+        const likeButtonClass = post.isLiked ? 'text-red-600 font-bold' : 'text-stone-600';
+
+        // Texto do Botão de WhatsApp em destaque
+        const waButtonText = isClientRec ? 'Contatar este Profissional' : 'Falar no WhatsApp';
+        const contactTargetName = isClientRec ? (post.taggedPro || 'Profissional') : post.authorName;
+
+        return `
+          <article id="${post.id}" class="p-4 bg-white transition-colors">
+            
+            <!-- Cabeçalho da Postagem -->
+            <div class="flex items-start justify-between gap-3 mb-2.5">
+              <div class="flex items-center gap-2.5">
+                <img 
+                  src="${post.authorAvatar}" 
+                  alt="${escapeHTML(post.authorName)}" 
+                  class="w-11 h-11 rounded-full object-cover ring-2 ring-stone-200/80"
+                  loading="lazy"
+                />
+                <div>
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <h4 class="font-bold text-stone-900 text-sm leading-tight">${escapeHTML(post.authorName)}</h4>
+                    ${badgeHTML}
+                  </div>
+                  
+                  <div class="flex items-center gap-2 text-xs text-stone-500 mt-0.5 flex-wrap">
+                    <span class="flex items-center gap-0.5">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-stone-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                      </svg>
+                      ${escapeHTML(post.neighborhood)}
+                    </span>
+                    <span>•</span>
+                    <span>${escapeHTML(post.timeAgo)}</span>
+                    <span>•</span>
+                    <span class="bg-stone-100 text-stone-600 text-[10px] px-1.5 py-0.5 rounded font-medium">${escapeHTML(post.category)}</span>
+                  </div>
+
+                  ${taggedProHTML}
+                  ${ratingHTML}
+                </div>
+              </div>
+
+              <!-- Menu do Post (Compartilhar / Copiar) -->
+              <button 
+                onclick="sharePost('${post.id}')" 
+                class="text-stone-400 hover:text-stone-600 p-1.5 rounded-full hover:bg-stone-100"
+                title="Compartilhar publicação"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="18" cy="5" r="3"/>
+                  <circle cx="6" cy="12" r="3"/>
+                  <circle cx="18" cy="19" r="3"/>
+                  <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                  <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Texto da Publicação -->
+            <p class="text-xs sm:text-sm text-stone-800 leading-relaxed mb-3 whitespace-pre-line">
+              ${escapeHTML(post.text)}
+            </p>
+
+            <!-- Mídia / Foto do Serviço Realizado -->
+            ${post.mediaUrl ? `
+              <div class="relative rounded-2xl overflow-hidden bg-stone-100 mb-3.5 border border-stone-200">
+                <img 
+                  src="${post.mediaUrl}" 
+                  alt="Serviço realizado por ${escapeHTML(post.authorName)}" 
+                  class="w-full h-64 sm:h-72 object-cover transition-transform hover:scale-[1.01] duration-300"
+                  loading="lazy"
+                />
+                <div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-sm text-white text-[11px] font-medium px-2 py-0.5 rounded-lg flex items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3 text-feira-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                  <span>Serviço no Bairro</span>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Rodapé da Postagem: Curtir, Comentários e WHATSAPP EM DESTAQUE -->
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-stone-100 text-xs">
+              
+              <div class="flex items-center gap-3">
+                <!-- Botão Curtir -->
+                <button 
+                  onclick="toggleLike('${post.id}')" 
+                  class="flex items-center gap-1.5 py-1.5 px-2 rounded-lg hover:bg-stone-100 transition-colors ${likeButtonClass}"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 ${heartColor}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                  </svg>
+                  <span id="likes-count-${post.id}" class="font-bold">${post.likes}</span>
+                </button>
+
+                <!-- Botão Comentários -->
+                <button 
+                  onclick="openCommentsModal('${post.id}')" 
+                  class="flex items-center gap-1.5 py-1.5 px-2 rounded-lg hover:bg-stone-100 text-stone-600 transition-colors"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-stone-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>
+                  </svg>
+                  <span class="font-bold">${post.comments.length}</span>
+                  <span class="hidden sm:inline text-stone-500 font-normal">comentários</span>
+                </button>
+              </div>
+
+              <!-- BOTÃO EM DESTAQUE: CONTATO WHATSAPP DIRETO -->
+              <button 
+                onclick="triggerWhatsAppContact('${post.id}')" 
+                class="flex items-center gap-1.5 bg-zap-500 hover:bg-zap-600 active:scale-95 text-white font-bold px-3 py-1.5 rounded-xl shadow-sm shadow-zap-500/20 transition-all text-xs"
+              >
+                <!-- Ícone WhatsApp -->
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+                  <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m.01 1.67c4.54 0 8.24 3.7 8.24 8.24 0 2.2-.86 4.27-2.42 5.82a8.19 8.19 0 0 1-5.82 2.42c-1.42 0-2.82-.37-4.06-1.07l-.29-.17-3.12.82.83-3.04-.19-.3a8.18 8.18 0 0 1-1.25-4.48c0-4.54 3.7-8.24 8.24-8.24m4.54 11.66c-.25-.13-1.48-.73-1.71-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.25-.75-.67-1.25-1.5-1.4-1.75-.14-.25-.02-.38.11-.51.11-.11.25-.29.38-.44.13-.14.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.6.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.53.61.2 1.16.17 1.6.1.49-.07 1.48-.61 1.69-1.19.21-.58.21-1.08.15-1.19-.06-.11-.21-.18-.46-.3z"/>
+                </svg>
+                <span>${waButtonText}</span>
+              </button>
+
+            </div>
+
+            <!-- Mini Prévia do Último Comentário -->
+            ${post.comments.length > 0 ? `
+              <div class="mt-2.5 pt-2 border-t border-stone-100 flex items-start gap-2 text-xs text-stone-600 bg-stone-50/70 p-2 rounded-xl">
+                <span class="font-bold text-stone-800 shrink-0">${escapeHTML(post.comments[post.comments.length - 1].name)}:</span>
+                <span class="truncate text-stone-600">${escapeHTML(post.comments[post.comments.length - 1].text)}</span>
+                <button onclick="openCommentsModal('${post.id}')" class="text-feira-700 text-[11px] font-semibold hover:underline shrink-0 ml-auto">
+                  ver todos (${post.comments.length})
+                </button>
+              </div>
+            ` : ''}
+
+          </article>
+        `;
+      }
+
+      // 4. INTERATIVIDADE: SISTEMA DE CURTIDAS
+      function toggleLike(postId) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+
+        if (post.isLiked) {
+          post.isLiked = false;
+          post.likes -= 1;
+        } else {
+          post.isLiked = true;
+          post.likes += 1;
+          showToast('Você curtiu esta publicação!');
+        }
+
+        renderFeed();
+        salvarPosts();
+      }
+
+      // 5. INTERATIVIDADE: MODAL DE COMENTÁRIOS
+      function openCommentsModal(postId) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+
+        state.activeCommentPostId = postId;
+        const modal = document.getElementById('modal-comments');
+        const listContainer = document.getElementById('comments-list-container');
+
+        renderCommentsList(post);
+        modal.classList.remove('hidden');
+        document.getElementById('input-new-comment').focus();
+      }
+
+      function renderCommentsList(post) {
+        const listContainer = document.getElementById('comments-list-container');
+        if (post.comments.length === 0) {
+          listContainer.innerHTML = `
+            <div class="text-center py-8 text-stone-400 text-xs">
+              Seja o primeiro vizinho a comentar ou tirar dúvidas sobre este serviço!
+            </div>
+          `;
+          return;
+        }
+
+        listContainer.innerHTML = post.comments.map(c => `
+          <div class="flex items-start gap-2.5 bg-stone-50 p-2.5 rounded-xl">
+            <img src="${c.avatar}" alt="${escapeHTML(c.name)}" class="w-8 h-8 rounded-full object-cover shrink-0 mt-0.5" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1">
+                <span class="font-bold text-stone-900 text-xs">${escapeHTML(c.name)}</span>
+                <span class="text-[10px] text-stone-400">${escapeHTML(c.time || 'agora')}</span>
+              </div>
+              <p class="text-xs text-stone-700 mt-0.5 leading-snug">${escapeHTML(c.text)}</p>
+            </div>
+          </div>
+        `).join('');
+
+        // Rolar para o final da lista
+        listContainer.scrollTop = listContainer.scrollHeight;
+      }
+
+      function handleNewCommentSubmit(e) {
+        e.preventDefault();
+        const input = document.getElementById('input-new-comment');
+        const text = input.value.trim();
+        if (!text || !state.activeCommentPostId) return;
+
+        const post = state.posts.find(p => p.id === state.activeCommentPostId);
+        if (!post) return;
+
+        const newComment = {
+          id: 'c_' + Date.now(),
+          name: 'Você (Vizinho)',
+          avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=100&q=80',
+          text: text,
+          time: 'agora mesmo'
+        };
+
+        post.comments.push(newComment);
+        post.commentsCount = post.comments.length;
+        input.value = '';
+
+        renderCommentsList(post);
+        renderFeed();
+        salvarPosts();
+        showToast('Comentário enviado aos vizinhos!');
+      }
+
+      function closeCommentsModal() {
+        document.getElementById('modal-comments').classList.add('hidden');
+        state.activeCommentPostId = null;
+      }
+
+      // 6. INTERATIVIDADE: MODAL DE CRIAR PUBLICAÇÃO
+      function openCreatePostModal(presetRole) {
+        if (presetRole) {
+          setPostRole(presetRole);
+        }
+        document.getElementById('modal-create-post').classList.remove('hidden');
+      }
+
+      function closeCreatePostModal() {
+        document.getElementById('modal-create-post').classList.add('hidden');
+      }
+
+      function setPostRole(role) {
+        state.activePostRole = role;
+        const btnPro = document.getElementById('post-role-pro');
+        const btnClient = document.getElementById('post-role-client');
+        const proTagField = document.getElementById('field-pro-tag-container');
+        const labelAuthor = document.getElementById('label-author-name');
+        const labelText = document.getElementById('label-post-text');
+        const labelWa = document.getElementById('label-whatsapp-field');
+
+        if (role === 'pro_service') {
+          // Profissional
+          btnPro.className = 'p-3 rounded-xl border-2 flex flex-col items-center gap-1.5 text-center transition-all border-feira-600 bg-feira-50 text-feira-900';
+          btnClient.className = 'p-3 rounded-xl border-2 flex flex-col items-center gap-1.5 text-center transition-all border-stone-200 hover:border-amber-400 bg-white text-stone-800';
+          
+          proTagField.classList.add('hidden');
+          labelAuthor.textContent = 'Seu Nome / Nome Comercial';
+          labelText.textContent = 'Descreva o trabalho realizado hoje';
+          labelWa.textContent = 'Seu WhatsApp para Orçamentos';
+
+          // Pré-preenche com os dados do cadastro (a pessoa ainda pode editar)
+          if (usuarioAtual) {
+            const campoNome = document.getElementById('input-author-name');
+            const campoWhats = document.getElementById('input-whatsapp');
+            const campoCategoria = document.getElementById('select-category');
+
+            if (campoNome) campoNome.value = usuarioAtual.nome || '';
+            if (campoWhats) campoWhats.value = usuarioAtual.telefone || '';
+            if (campoCategoria && usuarioAtual.profissao) campoCategoria.value = usuarioAtual.profissao;
+          }
+        } else {
+          // Cliente Recomendando
+          btnClient.className = 'p-3 rounded-xl border-2 flex flex-col items-center gap-1.5 text-center transition-all border-amber-500 bg-amber-50 text-amber-900';
+          btnPro.className = 'p-3 rounded-xl border-2 flex flex-col items-center gap-1.5 text-center transition-all border-stone-200 hover:border-emerald-400 bg-white text-stone-800';
+          
+          proTagField.classList.remove('hidden');
+          labelAuthor.textContent = 'Seu Nome (Cliente/Vizinho)';
+          labelText.textContent = 'Por que você recomenda? Conte a experiência!';
+          labelWa.textContent = 'WhatsApp do Profissional (para os vizinhos chamarem)';
+        }
+      }
+
+      function selectSampleImage(url, buttonEl) {
+        state.selectedSampleImg = url;
+        document.getElementById('image-preview').src = url;
+        
+        // Atualizar destaque dos botões
+        document.querySelectorAll('.sample-img-btn').forEach(btn => {
+          btn.classList.remove('ring-2', 'ring-feira-600');
+        });
+        if (buttonEl) {
+          buttonEl.classList.add('ring-2', 'ring-feira-600');
+        }
+      }
+
+      function handleImageUpload(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(event) {
+          const dataUrl = event.target.result;
+          state.selectedSampleImg = dataUrl;
+          document.getElementById('image-preview').src = dataUrl;
+          showToast('Foto carregada com sucesso!');
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function handleFormSubmit(e) {
+        e.preventDefault();
+
+        const authorName = document.getElementById('input-author-name').value.trim();
+        const postText = document.getElementById('input-post-text').value.trim();
+        const category = document.getElementById('select-category').value;
+        const neighborhood = document.getElementById('select-neighborhood-post').value;
+        const phone = document.getElementById('input-whatsapp').value.trim() || '5511999998888';
+        const taggedPro = document.getElementById('input-pro-tagged').value.trim();
+
+        if (!authorName || !postText) {
+          showToast('Por favor, preencha todos os campos obrigatórios.', 'error');
+          return;
+        }
+
+        const isClient = state.activePostRole === 'client_recommendation';
+
+        // Criação do novo post e inserção no topo do feed
+        const newPost = {
+          id: 'post-' + Date.now(),
+          type: state.activePostRole,
+          authorName: authorName,
+          authorHandle: '@' + usuarioAtual.usuario,
+          authorAvatar: usuarioAtual.avatar || AVATAR_PLACEHOLDER,
+          badge: isClient ? 'Cliente Satisfeito' : 'Profissional',
+          taggedPro: isClient ? (taggedPro || '@Profissional_Indicado') : null,
+          neighborhood: neighborhood,
+          timeAgo: 'agora mesmo',
+          category: category,
+          rating: isClient ? 5 : null,
+          text: postText,
+          mediaUrl: state.selectedSampleImg,
+          likes: 1,
+          isLiked: true,
+          commentsCount: 0,
+          phone: phone,
+          comments: []
+        };
+
+        // Adiciona ao topo do feed (tempo real)
+        state.posts.unshift(newPost);
+
+        // Resetar formulário e fechar modal
+        document.getElementById('form-new-post').reset();
+        closeCreatePostModal();
+
+        // Rolar suavemente até o topo e re-renderizar
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        renderFeed();
+        salvarPosts();
+
+        showToast('Publicação compartilhada no mural do bairro!');
+      }
+
+      // 7. INTERATIVIDADE: MODAL E DISPARO DE WHATSAPP
+      function triggerWhatsAppContact(postId) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+
+        const isClient = post.type === 'client_recommendation';
+        const contactName = isClient ? (post.taggedPro || 'Profissional') : post.authorName;
+        const phone = post.phone || '5511999998888';
+        
+        let message = '';
+        if (isClient) {
+          message = `Olá ${contactName}! Vi a recomendação de ${post.authorName} no Quem Faz sobre o seu serviço de ${post.category} e gostaria de solicitar um orçamento para o meu bairro.`;
+        } else {
+          message = `Olá ${contactName}! Vi a sua publicação no Quem Faz sobre o serviço de ${post.category} e gostaria de pedir um orçamento para o meu bairro.`;
+        }
+
+        document.getElementById('wa-modal-name').textContent = contactName;
+        document.getElementById('wa-modal-phone').textContent = phone;
+        document.getElementById('wa-modal-message').textContent = `"${message}"`;
+
+        // Gerar link real para o WhatsApp Web ou App
+        const cleanPhone = phone.replace(/\D/g, '');
+        const encodedText = encodeURIComponent(message);
+        const waLink = `https://wa.me/${cleanPhone}?text=${encodedText}`;
+        
+        const linkEl = document.getElementById('wa-modal-link');
+        linkEl.href = waLink;
+
+        document.getElementById('modal-whatsapp').classList.remove('hidden');
+      }
+
+      function closeWhatsAppModal() {
+        document.getElementById('modal-whatsapp').classList.add('hidden');
+      }
+
+      function copyWhatsAppMessage() {
+        const message = document.getElementById('wa-modal-message').textContent.replace(/^"|"$/g, '');
+        navigator.clipboard.writeText(message).then(() => {
+          showToast('Mensagem copiada para o WhatsApp!');
+        }).catch(() => {
+          showToast('Copiado!');
+        });
+      }
+
+      // 8. FILTRAGEM: ABAS PRINCIPAIS, CATEGORIAS E BAIRROS
+      function setActiveTab(tab) {
+        state.currentFilter = tab;
+
+        // Estilos das abas
+        const tabs = {
+          all: document.getElementById('tab-all'),
+          client_recommendation: document.getElementById('tab-recommendations'),
+          pro_service: document.getElementById('tab-services'),
+        };
+
+        Object.keys(tabs).forEach(key => {
+          if (key === tab) {
+            tabs[key].className = 'flex-1 py-1.5 text-xs font-bold rounded-lg transition-all text-center bg-white text-stone-900 shadow-sm';
+          } else {
+            tabs[key].className = 'flex-1 py-1.5 text-xs font-bold rounded-lg transition-all text-center text-stone-600 hover:text-stone-900';
+          }
+        });
+
+        renderFeed();
+      }
+
+      function setActiveCategory(cat) {
+        state.currentCategory = cat;
+
+        document.querySelectorAll('.category-chip').forEach(chip => {
+          const chipCat = chip.getAttribute('data-cat');
+          if (chipCat === cat) {
+            chip.className = 'category-chip shrink-0 px-3 py-1 rounded-full font-semibold border transition-all bg-feira-600 text-white border-feira-600 shadow-sm';
+          } else {
+            chip.className = 'category-chip shrink-0 px-3 py-1 rounded-full font-medium border border-stone-200 bg-white text-stone-700 hover:bg-stone-100 transition-all';
+          }
+        });
+
+        renderFeed();
+      }
+
+      function openNeighborhoodModal() {
+        renderNeighborhoodModalList();
+        document.getElementById('modal-neighborhood').classList.remove('hidden');
+      }
+
+      function closeNeighborhoodModal() {
+        document.getElementById('modal-neighborhood').classList.add('hidden');
+      }
+
+      function selectNeighborhood(neighborhood) {
+        state.selectedNeighborhood = neighborhood;
+        document.getElementById('current-neighborhood-label').textContent = neighborhood;
+        closeNeighborhoodModal();
+        renderFeed();
+        showToast(`Exibindo publicações de: ${neighborhood}`);
+      }
+
+      function renderNeighborhoodModalList() {
+        const list = document.getElementById('neighborhood-options-list');
+        const neighborhoods = [
+          'Todos os Bairros',
+          'Bairro Centro',
+          'Bairro das Flores',
+          'Jardim América',
+          'Vila Nova',
+          'Santa Tereza'
+        ];
+
+        list.innerHTML = neighborhoods.map(n => {
+          const isSelected = state.selectedNeighborhood === n;
+          const count = n === 'Todos os Bairros' 
+            ? state.posts.length 
+            : state.posts.filter(p => p.neighborhood === n).length;
+
+          return `
+            <button 
+              onclick="selectNeighborhood('${n}')" 
+              class="w-full text-left px-3 py-2.5 rounded-xl flex items-center justify-between transition-colors ${isSelected ? 'bg-feira-100 text-feira-900 font-bold' : 'hover:bg-stone-100 text-stone-700'}"
+            >
+              <span>${n}</span>
+              <span class="text-[11px] px-2 py-0.5 rounded-full ${isSelected ? 'bg-feira-600 text-white' : 'bg-stone-200 text-stone-600'}">
+                ${count} posts
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // 9. PESQUISA E BUSCA EM TEMPO REAL
+      function toggleSearchBar() {
+        const container = document.getElementById('search-bar-container');
+        const input = document.getElementById('search-input');
+        if (container.classList.contains('hidden')) {
+          container.classList.remove('hidden');
+          input.focus();
+        } else {
+          container.classList.add('hidden');
+          clearSearch();
+        }
+      }
+
+      function handleSearch(val) {
+        state.searchQuery = val;
+        const clearBtn = document.getElementById('search-clear-btn');
+        if (val.length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+        renderFeed();
+      }
+
+      function clearSearch() {
+        const input = document.getElementById('search-input');
+        input.value = '';
+        state.searchQuery = '';
+        document.getElementById('search-clear-btn').classList.add('hidden');
+        renderFeed();
+      }
+
+      function resetAllFilters() {
+        state.currentFilter = 'all';
+        state.currentCategory = 'all';
+        state.selectedNeighborhood = 'Todos os Bairros';
+        state.searchQuery = '';
+        
+        document.getElementById('current-neighborhood-label').textContent = 'Todos os Bairros';
+        document.getElementById('search-input').value = '';
+        document.getElementById('search-bar-container').classList.add('hidden');
+        
+        setActiveTab('all');
+        setActiveCategory('all');
+      }
+
+      function resetToHome() {
+        mostrarFeed();
+        resetAllFilters();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // VITRINE DE PROFISSIONAIS (alternância entre Feed e Vitrine)
+      function mostrarFeed() {
+        document.getElementById('vitrine-container').classList.add('hidden');
+        document.getElementById('perfil-view-container').classList.add('hidden');
+        document.getElementById('quick-post-bar').classList.remove('hidden');
+        document.getElementById('feed-filters').classList.remove('hidden');
+        document.getElementById('feed-container').classList.remove('hidden');
+      }
+
+      function mostrarVitrineProfissionais() {
+        document.getElementById('quick-post-bar').classList.add('hidden');
+        document.getElementById('feed-filters').classList.add('hidden');
+        document.getElementById('feed-container').classList.add('hidden');
+        document.getElementById('empty-feed-state').classList.add('hidden');
+        document.getElementById('perfil-view-container').classList.add('hidden');
+        document.getElementById('vitrine-container').classList.remove('hidden');
+        renderizarVitrineProfissionais();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function mostrarPerfil() {
+        if (!usuarioAtual) return;
+
+        document.getElementById('quick-post-bar').classList.add('hidden');
+        document.getElementById('feed-filters').classList.add('hidden');
+        document.getElementById('feed-container').classList.add('hidden');
+        document.getElementById('empty-feed-state').classList.add('hidden');
+        document.getElementById('vitrine-container').classList.add('hidden');
+        document.getElementById('perfil-view-container').classList.remove('hidden');
+
+        renderizarPerfil();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // Estrelas de avaliação (mesmo padrão da plataforma "Feira Local - Diretório", adaptado pra cor da nossa rede)
+      function renderStarsVitrine(nota) {
+        const estrelasCheias = Math.floor(nota);
+        let html = '';
+        for (let i = 0; i < 5; i++) {
+          const cor = i < estrelasCheias ? 'text-feira-500' : 'text-stone-300';
+          html += `<svg class="w-3.5 h-3.5 ${cor} fill-current inline-block" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>`;
+        }
+        return html;
+      }
+
+      function renderizarVitrineProfissionais() {
+        const profissionais = {};
+
+        state.posts.forEach(post => {
+          if (post.type !== 'pro_service') return;
+
+          if (!profissionais[post.authorHandle]) {
+            profissionais[post.authorHandle] = {
+              nome: post.authorName,
+              handle: post.authorHandle,
+              avatar: post.authorAvatar,
+              categoria: post.category,
+              bairro: post.neighborhood,
+              telefone: post.phone,
+              postIdRepresentante: post.id,
+              bio: post.text,
+              totalPosts: 0,
+              totalCurtidas: 0,
+              fotos: []
+            };
+          }
+
+          const p = profissionais[post.authorHandle];
+          p.totalPosts += 1;
+          p.totalCurtidas += post.likes;
+          if (post.mediaUrl && p.fotos.length < 3) {
+            p.fotos.push(post.mediaUrl);
+          }
+        });
+
+        // Calcula avaliações a partir das recomendações (mesma lógica do widget "Mais Recomendados")
+        Object.values(profissionais).forEach(p => {
+          const recomendacoes = state.posts.filter(post => post.type === 'client_recommendation' && post.taggedPro === p.handle);
+          p.totalRecomendacoes = recomendacoes.length;
+          p.notaMedia = recomendacoes.length > 0
+            ? (recomendacoes.reduce((soma, r) => soma + (r.rating || 0), 0) / recomendacoes.length).toFixed(1)
+            : null;
+        });
+
+        const container = document.getElementById('vitrine-container');
+        const lista = Object.values(profissionais);
+
+        if (lista.length === 0) {
+          container.innerHTML = '<p class="col-span-2 text-center text-sm text-stone-400 py-10">Nenhum profissional publicou serviços ainda.</p>';
+          return;
+        }
+
+        container.innerHTML = lista.map(p => `
+          <div class="bg-white rounded-2xl border border-stone-200 hover:border-feira-400 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col overflow-hidden group">
+            <div class="p-4 flex-1 flex flex-col">
+              <div class="flex items-start gap-3">
+                <div class="relative shrink-0">
+                  <img src="${p.avatar}" alt="${escapeHTML(p.nome)}" class="w-14 h-14 rounded-full object-cover ring-2 ring-feira-500/30 group-hover:ring-feira-500 transition-all" />
+                  <span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full" title="Profissional Ativo"></span>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center justify-between gap-1 flex-wrap mb-1">
+                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-feira-50 text-feira-800 border border-feira-200">
+                      ${escapeHTML(p.categoria)}
+                    </span>
+                    <span class="text-[11px] text-stone-500 truncate">${escapeHTML(p.bairro)}</span>
+                  </div>
+                  <p class="font-bold text-stone-900 text-sm truncate">${escapeHTML(p.nome)}</p>
+                  <div class="flex items-center gap-1 mt-1">
+                    ${p.notaMedia
+                      ? `${renderStarsVitrine(p.notaMedia)}<span class="text-xs font-bold text-stone-800 ml-1">${p.notaMedia}</span><span class="text-[11px] text-stone-400">(${p.totalRecomendacoes})</span>`
+                      : `<span class="text-[11px] text-stone-400">Ainda sem recomendações</span>`
+                    }
+                  </div>
+                </div>
+              </div>
+
+              ${p.bio ? `<p class="text-xs text-stone-600 mt-3 leading-relaxed line-clamp-3">${escapeHTML(p.bio)}</p>` : ''}
+
+              ${p.fotos.length > 0 ? `
+                <div class="grid grid-cols-3 gap-1.5 mt-3 pt-3 border-t border-stone-100">
+                  ${p.fotos.map(foto => `
+                    <div class="relative overflow-hidden rounded-lg aspect-square bg-stone-100">
+                      <img src="${foto}" class="w-full h-full object-cover transition-transform duration-300 hover:scale-110" loading="lazy" />
+                    </div>
+                  `).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="px-4 py-3 bg-stone-50 border-t border-stone-100 flex items-center gap-2">
+              <button onclick="triggerWhatsAppContact('${p.postIdRepresentante}')" class="flex-1 bg-feira-600 hover:bg-feira-700 text-white text-xs font-bold py-2 rounded-xl">
+                Falar no WhatsApp
+              </button>
+              <button onclick="verProfissionalNoFeed('${escapeHTML(p.nome)}')" class="flex-1 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold py-2 rounded-xl">
+                Ver no Feed
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      function verProfissionalNoFeed(nome) {
+        mostrarFeed();
+        const container = document.getElementById('search-bar-container');
+        const input = document.getElementById('search-input');
+        container.classList.remove('hidden');
+        input.value = nome;
+        handleSearch(nome);
+      }
+
+      function updateFilterStatusBar(count) {
+        const bar = document.getElementById('filter-status-bar');
+        const text = document.getElementById('filter-status-text');
+
+        const hasFilter = state.currentFilter !== 'all' || 
+                          state.currentCategory !== 'all' || 
+                          state.selectedNeighborhood !== 'Todos os Bairros' || 
+                          state.searchQuery.trim() !== '';
+
+        if (!hasFilter) {
+          bar.classList.add('hidden');
+          return;
+        }
+
+        let desc = [];
+        if (state.selectedNeighborhood !== 'Todos os Bairros') desc.push(`Bairro: ${state.selectedNeighborhood}`);
+        if (state.currentCategory !== 'all') desc.push(`Cat: ${state.currentCategory}`);
+        if (state.currentFilter === 'client_recommendation') desc.push('Apenas Recomendações');
+        if (state.currentFilter === 'pro_service') desc.push('Apenas Serviços Feitos');
+        if (state.searchQuery) desc.push(`Busca: "${state.searchQuery}"`);
+
+        text.textContent = `${count} publicações encontradas (${desc.join(' • ')})`;
+        bar.classList.remove('hidden');
+      }
+
+      // 10. COMPARTILHAR POST
+      function sharePost(postId) {
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+
+        const shareData = {
+          title: `Quem Faz: ${post.authorName}`,
+          text: `Confira este serviço no Quem Faz: ${post.text.substring(0, 80)}...`,
+          url: window.location.href
+        };
+
+        if (navigator.share) {
+          navigator.share(shareData).catch(() => {
+            copyPostLink(postId);
+          });
+        } else {
+          copyPostLink(postId);
+        }
+      }
+
+      function copyPostLink(postId) {
+        navigator.clipboard.writeText(`${window.location.origin}#${postId}`).then(() => {
+          showToast('Link do post copiado para compartilhar!');
+        }).catch(() => {
+          showToast('Link copiado!');
+        });
+      }
+
+      // 11. OUTROS MODAIS (INFO, PERFIL)
+      function openInfoModal() {
+        document.getElementById('modal-info').classList.remove('hidden');
+      }
+      function closeInfoModal() {
+        document.getElementById('modal-info').classList.add('hidden');
+      }
+      function renderizarPerfil() {
+        if (!usuarioAtual) return;
+
+        const handle = '@' + usuarioAtual.usuario;
+
+        const meusPosts = state.posts.filter(p => p.type === 'pro_service' && p.authorHandle === handle);
+        const totalCurtidas = meusPosts.reduce((soma, p) => soma + (p.likes || 0), 0);
+        const recomendacoesRecebidas = state.posts.filter(p => p.type === 'client_recommendation' && p.taggedPro === handle);
+
+        document.getElementById('perfil-nome').textContent = usuarioAtual.nome;
+        document.getElementById('perfil-avatar').src = usuarioAtual.avatar || AVATAR_PLACEHOLDER;
+        document.getElementById('perfil-subtitulo').textContent = `${usuarioAtual.profissao || 'Sem profissão definida'} • ${usuarioAtual.localAtendimento || 'Sem local definido'}`;
+        document.getElementById('perfil-bio').textContent = usuarioAtual.bio || 'Sem bio ainda — clique em "Editar Perfil" pra adicionar uma.';
+        document.getElementById('perfil-stat-posts').textContent = meusPosts.length;
+        document.getElementById('perfil-stat-curtidas').textContent = totalCurtidas;
+        document.getElementById('perfil-stat-recomendacoes').textContent = recomendacoesRecebidas.length;
+
+        const grade = document.getElementById('perfil-grade-posts');
+        const fotos = meusPosts.filter(p => p.mediaUrl).map(p => p.mediaUrl);
+        if (fotos.length === 0) {
+          grade.innerHTML = '<p class="col-span-3 text-center text-xs text-stone-400 py-6">Você ainda não publicou fotos de serviços.</p>';
+        } else {
+          grade.innerHTML = fotos.map(foto => `
+            <div class="aspect-square rounded-lg overflow-hidden bg-stone-100">
+              <img src="${foto}" class="w-full h-full object-cover" loading="lazy" />
+            </div>
+          `).join('');
+        }
+
+        document.getElementById('perfil-visualizacao').classList.remove('hidden');
+        document.getElementById('perfil-edicao').classList.add('hidden');
+      }
+
+      function editarPerfilInfo() {
+        document.getElementById('editar-perfil-nome').value = usuarioAtual.nome || '';
+        document.getElementById('editar-perfil-bio').value = usuarioAtual.bio || '';
+        document.getElementById('editar-perfil-telefone').value = usuarioAtual.telefone || '';
+
+        novaFotoBase64Edicao = null;
+        const preview = document.getElementById('editar-perfil-avatar-preview');
+        const silhueta = document.getElementById('editar-perfil-avatar-silhueta');
+        if (usuarioAtual.avatar) {
+          preview.src = usuarioAtual.avatar;
+          preview.classList.remove('hidden');
+          silhueta.classList.add('hidden');
+        } else {
+          preview.classList.add('hidden');
+          silhueta.classList.remove('hidden');
+        }
+
+        const selectProfissao = document.getElementById('editar-perfil-profissao');
+        selectProfissao.value = usuarioAtual.profissao || '';
+
+        const selectCidade = document.getElementById('editar-perfil-cidade');
+        selectCidade.innerHTML = Object.keys(cidadesDisponiveis).map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+        selectCidade.value = usuarioAtual.cidade || Object.keys(cidadesDisponiveis)[0];
+
+        atualizarOpcoesLocalAtendimentoEdicao();
+        document.getElementById('editar-perfil-local').value = usuarioAtual.localAtendimento || '';
+
+        document.getElementById('perfil-visualizacao').classList.add('hidden');
+        document.getElementById('perfil-edicao').classList.remove('hidden');
+      }
+
+      function atualizarOpcoesLocalAtendimentoEdicao() {
+        const cidadeEscolhida = document.getElementById('editar-perfil-cidade').value;
+        const bairros = cidadesDisponiveis[cidadeEscolhida] || [];
+        const selectLocal = document.getElementById('editar-perfil-local');
+
+        let html = `
+          <optgroup label="Área de Atendimento">
+            <option value="${escapeHTML(cidadeEscolhida)} (cidade inteira)">${escapeHTML(cidadeEscolhida)} (cidade inteira)</option>
+            <option value="${escapeHTML(cidadeEscolhida)} e Região">${escapeHTML(cidadeEscolhida)} e Região</option>
+          </optgroup>
+          <optgroup label="Bairros de ${escapeHTML(cidadeEscolhida)}">
+        `;
+        bairros.forEach(bairro => {
+          html += `<option value="${escapeHTML(bairro)}">${escapeHTML(bairro)}</option>`;
+        });
+        html += `</optgroup>`;
+
+        selectLocal.innerHTML = html;
+      }
+
+      function cancelarEdicaoPerfil() {
+        document.getElementById('perfil-edicao').classList.add('hidden');
+        document.getElementById('perfil-visualizacao').classList.remove('hidden');
+      }
+
+      function salvarEdicaoPerfil() {
+        const novoNome = document.getElementById('editar-perfil-nome').value.trim();
+        if (!novoNome) {
+          showToast('O nome não pode ficar em branco.', 'error');
+          return;
+        }
+
+        usuarioAtual.nome = novoNome;
+        usuarioAtual.bio = document.getElementById('editar-perfil-bio').value.trim();
+        if (novaFotoBase64Edicao) {
+          usuarioAtual.avatar = novaFotoBase64Edicao;
+        }
+        usuarioAtual.telefone = document.getElementById('editar-perfil-telefone').value.trim();
+        usuarioAtual.profissao = document.getElementById('editar-perfil-profissao').value;
+        usuarioAtual.cidade = document.getElementById('editar-perfil-cidade').value;
+        usuarioAtual.localAtendimento = document.getElementById('editar-perfil-local').value;
+
+        // Atualiza a sessão atual
+        localStorage.setItem('feiraLocalUsuarioLogado', JSON.stringify(usuarioAtual));
+
+        // Atualiza também na lista geral de usuários cadastrados
+        let usuarios = localStorage.getItem('feiraLocalUsuarios');
+        usuarios = usuarios ? JSON.parse(usuarios) : [];
+        const indice = usuarios.findIndex(u => u.usuario === usuarioAtual.usuario);
+        if (indice !== -1) {
+          usuarios[indice] = usuarioAtual;
+          localStorage.setItem('feiraLocalUsuarios', JSON.stringify(usuarios));
+        }
+
+        adicionarCategoriaSeNova(usuarioAtual.profissao);
+
+        document.getElementById('sidebar-avatar-img').src = usuarioAtual.avatar || AVATAR_PLACEHOLDER;
+        document.getElementById('mobile-nav-avatar-img').src = usuarioAtual.avatar || AVATAR_PLACEHOLDER;
+
+        showToast('Perfil atualizado com sucesso!');
+        cancelarEdicaoPerfil();
+        renderizarPerfil();
+      }
+
+      // 12. SISTEMA DE TOAST
+      let toastTimeout = null;
+      function showToast(msg, type = 'success') {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-message');
+        const toastIcon = document.getElementById('toast-icon');
+
+        toastMsg.textContent = msg;
+        toastIcon.textContent = type === 'error' ? '' : '';
+
+        toast.classList.remove('-translate-y-12', 'opacity-0', 'pointer-events-none');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('-translate-y-12', 'opacity-0', 'pointer-events-none');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2600);
+      }
+
+      // Utilitário de segurança XSS
+      function escapeHTML(str) {
+        if (!str) return '';
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+    </script>
+
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSevsE2Id1Q1lLoy05nnO7LkYH0X5-HHCvDrcasCPxzhiyUg_g/viewform?usp=publish-editor" target="_blank"
+       class="fixed bottom-20 right-4 md:bottom-6 z-50 bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs px-4 py-3 rounded-full shadow-lg flex items-center gap-2">
+      💬 Feedback
+    </a>
+
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('sw.js');
+        });
+      }
+    </script>
+  </body>
+</html>
