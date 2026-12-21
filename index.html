@@ -352,7 +352,7 @@
       </section>
       <h2 class="px-4 pt-5 pb-1 text-lg font-extrabold text-stone-900">Profissionais e recomendações do bairro</h2>
       <!-- 3. FILTROS RÁPIDOS DO FEED -->
-      <section id="feed-filters" class="bg-stone-50/80 border-b border-stone-200 px-3 py-2.5 sticky top-[61px] z-20 backdrop-blur-md">
+      <section id="feed-filters" class="hidden bg-stone-50/80 border-b border-stone-200 px-3 py-2.5 sticky top-[61px] z-20 backdrop-blur-md">
         <!-- Abas Principais: Tudo / Recomendações / Serviços -->
         <div class="flex items-center gap-1.5 p-1 bg-stone-200/70 rounded-xl mb-2">
           <button 
@@ -392,9 +392,10 @@
       </div>
 
       <!-- 4. FEED DE PUBLICAÇÕES (O CORAÇÃO DA REDE SOCIAL) -->
-      <main id="feed-container" class="divide-y divide-stone-200 flex-1">
+      <main id="feed-container" class="grid md:grid-cols-2 gap-4 p-4 flex-1 bg-stone-50">
         <!-- Renderizado dinamicamente via JavaScript puro -->
       </main>
+      <footer id="rodape-site" class="bg-stone-900 text-stone-300 text-center text-sm py-8 px-4"><p class="font-extrabold text-white text-base mb-1">Quem Faz</p><p>Profissionais informais do teu bairro, recomendados por vizinhos.</p><p class="mt-3 text-stone-500">Feito em Cachoeira do Sul • Versão beta</p></footer>
 
       <!-- Estado Vazio (quando nenhum post coincide com o filtro) -->
       <div id="empty-feed-state" class="hidden p-8 text-center flex flex-col items-center justify-center my-6">
